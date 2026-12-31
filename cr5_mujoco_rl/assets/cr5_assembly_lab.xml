@@ -1,0 +1,345 @@
+<!-- Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL. All Rights Reserved. -->
+<mujoco model="nims_cr5_assembly_station">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.005" gravity="0 0 -9.81" integrator="implicitfast" iterations="50"/>
+  <size memory="64M"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <headlight ambient="0.34 0.35 0.37" diffuse="0.38 0.38 0.37" specular="0.18 0.18 0.18"/>
+    <quality shadowsize="4096"/>
+    <rgba haze="0.80 0.82 0.85 1"/>
+  </visual>
+
+  <asset>
+    <mesh name="m_base_link_blue" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/base_link_blue.stl" inertia="shell"/>
+    <mesh name="m_base_link_dark" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/base_link_dark.stl" inertia="shell"/>
+    <mesh name="m_base_link_grey" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/base_link_grey.stl" inertia="shell"/>
+    <mesh name="m_Link1_blue" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link1_blue.stl" inertia="shell"/>
+    <mesh name="m_Link1_grey" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link1_grey.stl" inertia="shell"/>
+    <mesh name="m_Link1_white" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link1_white.stl" inertia="shell"/>
+    <mesh name="m_Link2_blue" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link2_blue.stl" inertia="shell"/>
+    <mesh name="m_Link2_grey" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link2_grey.stl" inertia="shell"/>
+    <mesh name="m_Link2_strap" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link2_strap.stl" inertia="shell"/>
+    <mesh name="m_Link2_white" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link2_white.stl" inertia="shell"/>
+    <mesh name="m_Link3_blue" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link3_blue.stl" inertia="shell"/>
+    <mesh name="m_Link3_strap" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link3_strap.stl" inertia="shell"/>
+    <mesh name="m_Link3_white" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link3_white.stl" inertia="shell"/>
+    <mesh name="m_Link4_blue" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link4_blue.stl" inertia="shell"/>
+    <mesh name="m_Link4_white" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link4_white.stl" inertia="shell"/>
+    <mesh name="m_Link5_dark" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link5_dark.stl" inertia="shell"/>
+    <mesh name="m_Link5_green_led" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link5_green_led.stl" inertia="shell"/>
+    <mesh name="m_Link5_strap" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link5_strap.stl" inertia="shell"/>
+    <mesh name="m_Link5_white" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link5_white.stl" inertia="shell"/>
+    <mesh name="m_Link6_dark" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link6_dark.stl" inertia="shell"/>
+    <mesh name="m_Link6_silver" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link6_silver.stl" inertia="shell"/>
+    <mesh name="m_base_link_col" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/base_link.STL"/>
+    <mesh name="m_Link1_col" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J1.STL"/>
+    <mesh name="m_Link2_col" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J2.STL"/>
+    <mesh name="m_Link3_col" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J3.STL"/>
+    <mesh name="m_Link4_col" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J4.STL"/>
+    <mesh name="m_Link5_col" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J5.STL"/>
+    <mesh name="m_Link6_col" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J6.STL"/>
+    <texture name="tex_floor" type="2d" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/lab_floor_tile.png"/>
+    <material name="mat_floor" texture="tex_floor" texrepeat="10 10" reflectance="0.08" specular="0.25" shininess="0.3"/>
+    <texture name="tex_banner" type="2d" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/assembly_station_banner.png"/>
+    <material name="mat_banner" texture="tex_banner" specular="0.1" shininess="0.1"/>
+    <texture name="tex_wall" type="2d" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/cr5_poster_wall.png"/>
+    <material name="mat_wall" texture="tex_wall" specular="0.05" shininess="0.05"/>
+    <texture name="tex_sensor" type="2d" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/sensor_display.png"/>
+    <material name="mat_sensor" texture="tex_sensor" emission="0.15"/>
+    <texture name="tex_hazard" type="2d" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/hazard_tape.png"/>
+    <material name="mat_hazard" texture="tex_hazard" texrepeat="3 1"/>
+    <texture name="tex_table" type="2d" file="~/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/table_black.png"/>
+    <material name="mat_table" texture="tex_table" texrepeat="2 2" specular="0.28" shininess="0.25"/>
+    <material name="mat_alu" rgba="0.76 0.78 0.80 1" specular="0.65" shininess="0.6"/>
+    <material name="mat_cr5_white" rgba="0.93 0.94 0.95 1" specular="0.35" shininess="0.45"/>
+    <material name="mat_cr5_grey" rgba="0.68 0.70 0.73 1" specular="0.45" shininess="0.45"/>
+    <material name="mat_glow_red" rgba="0.98 0.22 0.18 1" emission="0.8" specular="0.9" shininess="0.9"/>
+    <material name="mat_glow_blue" rgba="0.15 0.50 1.0 1" emission="0.8" specular="0.9" shininess="0.9"/>
+    <material name="mat_zone_grey" rgba="0.56 0.59 0.63 1" specular="0.50" shininess="0.50"/>
+    <material name="mat_zone_dark" rgba="0.22 0.24 0.27 1" specular="0.35" shininess="0.35"/>
+    <material name="mat_zone_blue" rgba="0.11 0.24 0.52 1" specular="0.55" shininess="0.55"/>
+    <material name="mat_zone_white" rgba="0.89 0.90 0.92 1" specular="0.32" shininess="0.40"/>
+    <material name="mat_zone_silver" rgba="0.68 0.71 0.75 1" specular="0.65" shininess="0.65"/>
+    <material name="mat_zone_strap" rgba="0.09 0.09 0.10 1" specular="0.12" shininess="0.15"/>
+    <material name="mat_zone_green_led" rgba="0.16 0.88 0.42 1" emission="0.7" specular="0.8" shininess="0.8"/>
+  </asset>
+
+  <worldbody>
+    <light name="lab_key" pos="0.3 -1.4 3.0" dir="-0.10 0.45 -0.89" diffuse="0.62 0.62 0.60" specular="0.22 0.22 0.22" castshadow="true"/>
+    <light name="lab_fill_l" pos="-1.4 -0.9 2.4" diffuse="0.28 0.29 0.32" castshadow="false"/>
+    <light name="lab_fill_r" pos="1.4 -0.8 2.4" diffuse="0.26 0.27 0.30" castshadow="false"/>
+
+    <camera name="front" pos="-0.15 -2.25 1.15" xyaxes="1 0 0 0 0.08 1" fovy="44"/>
+    <camera name="overview" pos="-0.55 -1.95 1.85" xyaxes="0.96 -0.28 0 0.14 0.47 0.87" fovy="48"/>
+    <camera name="top_down" pos="-0.15 -0.18 2.35" xyaxes="1 0 0 0 1 0" fovy="46"/>
+    <camera name="side_conveyor" pos="1.95 -0.35 1.25" xyaxes="0 1 0 -0.22 0 0.97" fovy="45"/>
+    <camera name="eef_closeup" pos="-0.18 -1.05 1.28" xyaxes="1 0 0 0 0.05 1" fovy="38"/>
+
+    <geom name="lab_floor" type="box" size="3.000000 3.000000 0.020000" pos="0.000000 0.000000 -0.020000" quat="1.000000 0.000000 0.000000 0.000000" material="mat_floor" contype="1" conaffinity="1"/>
+    <geom name="lab_back_wall" type="box" size="2.400000 1.500000 0.020000" pos="-0.100000 0.620000 1.500000" quat="0.707107 0.707107 0.000000 0.000000" material="mat_wall" contype="0" conaffinity="0"/>
+    <geom name="hazard_tape" type="box" size="0.475000 0.027500 0.001000" pos="0.550000 -1.050000 0.001000" quat="1.000000 0.000000 0.000000 0.000000" material="mat_hazard" contype="0" conaffinity="0"/>
+    <geom name="amr_dock_base" type="box" size="0.210000 0.140000 0.012000" pos="0.760000 -0.780000 0.012000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="amr_dock_leg_l" type="box" size="0.020000 0.119000 0.120000" pos="0.608800 -0.780000 0.140000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="amr_dock_leg_r" type="box" size="0.020000 0.119000 0.120000" pos="0.911200 -0.780000 0.140000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="amr_dock_bar" type="box" size="0.304500 0.045000 0.037500" pos="0.760000 -0.780000 0.260000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_foot_0" type="cylinder" size="0.026000 0.007000" pos="-0.795000 -0.395000 0.007000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_stem_0" type="cylinder" size="0.008000 0.020000" pos="-0.795000 -0.395000 0.020000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_post_0" type="box" size="0.020000 0.020000 0.400000" pos="-0.801000 -0.401000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_foot_1" type="cylinder" size="0.026000 0.007000" pos="0.255000 -0.395000 0.007000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_stem_1" type="cylinder" size="0.008000 0.020000" pos="0.255000 -0.395000 0.020000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_post_1" type="box" size="0.020000 0.020000 0.400000" pos="0.261000 -0.401000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_foot_2" type="cylinder" size="0.026000 0.007000" pos="-0.795000 0.275000 0.007000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_stem_2" type="cylinder" size="0.008000 0.020000" pos="-0.795000 0.275000 0.020000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_post_2" type="box" size="0.020000 0.020000 0.400000" pos="-0.801000 0.281000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_foot_3" type="cylinder" size="0.026000 0.007000" pos="0.255000 0.275000 0.007000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_stem_3" type="cylinder" size="0.008000 0.020000" pos="0.255000 0.275000 0.020000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_post_3" type="box" size="0.020000 0.020000 0.400000" pos="0.261000 0.281000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_rail_front_bot" type="box" size="0.550000 0.020000 0.020000" pos="-0.270000 -0.400000 0.060000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_rail_back_bot" type="box" size="0.550000 0.020000 0.020000" pos="-0.270000 0.280000 0.060000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_rail_left_bot" type="box" size="0.020000 0.360000 0.020000" pos="-0.800000 -0.060000 0.060000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_rail_right_bot" type="box" size="0.020000 0.360000 0.020000" pos="0.260000 -0.060000 0.060000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_rail_front_top" type="box" size="0.550000 0.020000 0.020000" pos="-0.270000 -0.400000 0.820000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_rail_back_top" type="box" size="0.550000 0.020000 0.020000" pos="-0.270000 0.280000 0.820000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_rail_left_top" type="box" size="0.020000 0.360000 0.020000" pos="-0.800000 -0.060000 0.820000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_rail_right_top" type="box" size="0.020000 0.360000 0.020000" pos="0.260000 -0.060000 0.820000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_tabletop" type="box" size="0.550000 0.360000 0.020000" pos="-0.270000 -0.060000 0.860000" quat="1.000000 0.000000 0.000000 0.000000" material="mat_table" contype="1" conaffinity="1"/>
+    <geom name="cab_bottom_panel" type="box" size="0.530000 0.340000 0.010000" pos="-0.270000 -0.060000 0.060000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_back_panel" type="box" size="0.530000 0.008000 0.400000" pos="-0.270000 0.285000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_left_panel" type="box" size="0.008000 0.340000 0.400000" pos="-0.805000 -0.060000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_right_panel" type="box" size="0.008000 0.340000 0.400000" pos="0.265000 -0.060000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_front_top" type="box" size="0.510000 0.009000 0.070000" pos="-0.270000 -0.404000 0.760000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_front_bot" type="box" size="0.510000 0.009000 0.060000" pos="-0.270000 -0.404000 0.120000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_front_l" type="box" size="0.065000 0.009000 0.280000" pos="-0.715000 -0.404000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_front_r" type="box" size="0.065000 0.009000 0.280000" pos="0.175000 -0.404000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="cab_front_window" type="box" size="0.380000 0.004000 0.270000" pos="-0.270000 -0.402000 0.440000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.720000 0.820000 0.880000 0.280000" contype="0" conaffinity="0"/>
+    <geom name="cab_handle_l" type="box" size="0.009000 0.016000 0.055000" pos="-0.740000 -0.426000 0.400000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.060000 0.060000 0.070000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="cab_handle_r" type="box" size="0.009000 0.016000 0.055000" pos="0.200000 -0.426000 0.400000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.060000 0.060000 0.070000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="cab_banner" type="box" size="0.370000 0.122500 0.003000" pos="-0.270000 -0.422000 0.695000" quat="0.707107 0.707107 0.000000 0.000000" material="mat_banner" contype="0" conaffinity="0"/>
+    <geom name="cr5_controller_box" type="box" size="0.120000 0.220000 0.210000" pos="0.010000 -0.050000 0.290000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.910000 0.920000 0.930000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="cr5_controller_led" type="cylinder" size="0.008000 0.003000" pos="-0.070000 -0.273000 0.420000" quat="0.707107 0.707107 0.000000 0.000000" material="mat_glow_blue" contype="0" conaffinity="0"/>
+    <geom name="pneumatic_frl_block" type="box" size="0.027500 0.070000 0.022500" pos="0.325000 -0.100000 0.280000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="pneumatic_bowl_1" type="cylinder" size="0.022000 0.047500" pos="0.325000 -0.145000 0.220000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.250000 0.300000 0.340000 0.850000" contype="0" conaffinity="0"/>
+    <geom name="pneumatic_bowl_2" type="cylinder" size="0.022000 0.047500" pos="0.325000 -0.055000 0.220000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.250000 0.300000 0.340000 0.850000" contype="0" conaffinity="0"/>
+    <geom name="pneumatic_gauge" type="cylinder" size="0.022000 0.010000" pos="0.355000 -0.100000 0.275000" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.910000 0.920000 0.930000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="tappe_jig" type="cylinder" size="0.056000 0.031000" pos="-0.436300 -0.228700 0.911000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.720000 0.740000 0.770000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="tappe_jig_boss" type="cylinder" size="0.029120 0.004000" pos="-0.436300 -0.228700 0.946000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.820000 0.840000 0.860000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="tappe_jig_pin_0" type="cylinder" size="0.003500 0.007000" pos="-0.395980 -0.228700 0.949000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.550000 0.570000 0.600000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="tappe_jig_pin_1" type="cylinder" size="0.003500 0.007000" pos="-0.436300 -0.188380 0.949000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.550000 0.570000 0.600000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="tappe_jig_pin_2" type="cylinder" size="0.003500 0.007000" pos="-0.476620 -0.228700 0.949000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.550000 0.570000 0.600000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="tappe_jig_pin_3" type="cylinder" size="0.003500 0.007000" pos="-0.436300 -0.269020 0.949000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.550000 0.570000 0.600000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="screw_jig" type="cylinder" size="0.056000 0.031000" pos="-0.280000 -0.221700 0.911000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.720000 0.740000 0.770000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="screw_jig_boss" type="cylinder" size="0.029120 0.004000" pos="-0.280000 -0.221700 0.946000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.820000 0.840000 0.860000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="screw_jig_pin_0" type="cylinder" size="0.003500 0.007000" pos="-0.239680 -0.221700 0.949000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.550000 0.570000 0.600000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="screw_jig_pin_1" type="cylinder" size="0.003500 0.007000" pos="-0.280000 -0.181380 0.949000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.550000 0.570000 0.600000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="screw_jig_pin_2" type="cylinder" size="0.003500 0.007000" pos="-0.320320 -0.221700 0.949000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.550000 0.570000 0.600000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="screw_jig_pin_3" type="cylinder" size="0.003500 0.007000" pos="-0.280000 -0.262020 0.949000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.550000 0.570000 0.600000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="screw_feeder_base" type="box" size="0.082500 0.107500 0.012000" pos="-0.665000 0.175000 0.892000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.910000 0.920000 0.930000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="screw_feeder_body" type="box" size="0.065000 0.092500 0.065000" pos="-0.665000 0.185000 0.969000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.640000 0.720000 0.820000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="screw_feeder_lid" type="box" size="0.058500 0.057350 0.006000" pos="-0.665000 0.200000 1.040000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.150000 0.160000 0.180000 0.650000" contype="0" conaffinity="0"/>
+    <geom name="screw_feeder_chute" type="box" size="0.022500 0.027500 0.030000" pos="-0.655500 0.092400 0.924000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="sensor_box_base" type="box" size="0.067500 0.072500 0.009000" pos="-0.365000 0.105000 0.889000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.910000 0.920000 0.930000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="sensor_box_body" type="box" size="0.052500 0.057500 0.036000" pos="-0.365000 0.105000 0.934000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.910000 0.920000 0.930000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="sensor_box_face" type="box" size="0.048300 0.028080 0.002000" pos="-0.365000 0.045500 0.934000" quat="0.707107 0.707107 0.000000 0.000000" material="mat_sensor" contype="0" conaffinity="0"/>
+    <geom name="sensor_box_led" type="cylinder" size="0.006000 0.003000" pos="-0.401750 0.043500 0.913000" quat="0.707107 0.707107 0.000000 0.000000" material="mat_glow_red" contype="0" conaffinity="0"/>
+    <geom name="stack_base" type="cylinder" size="0.044000 0.012000" pos="-0.735000 -0.345000 0.892000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.910000 0.920000 0.930000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="stack_pole" type="cylinder" size="0.022000 0.072500" pos="-0.735000 -0.345000 0.976500" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="stack_green" type="cylinder" size="0.028000 0.024000" pos="-0.735000 -0.345000 1.073000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.160000 0.660000 0.280000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="stack_amber" type="cylinder" size="0.028000 0.024000" pos="-0.735000 -0.345000 1.121000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.940000 0.620000 0.100000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="stack_red" type="cylinder" size="0.028000 0.024000" pos="-0.735000 -0.345000 1.169000" quat="1.000000 0.000000 0.000000 0.000000" material="mat_glow_red" contype="1" conaffinity="1"/>
+    <geom name="stack_cap" type="cylinder" size="0.030000 0.007000" pos="-0.735000 -0.345000 1.200000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.910000 0.920000 0.930000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="estop_base" type="box" size="0.038000 0.038000 0.027500" pos="0.185000 -0.355000 0.907500" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.900000 0.740000 0.100000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="estop_button" type="cylinder" size="0.021000 0.012000" pos="0.185000 -0.355000 0.947000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.860000 0.160000 0.140000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_foot_0" type="cylinder" size="0.024000 0.007000" pos="0.460000 -0.540000 0.007000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_stem_0" type="cylinder" size="0.008000 0.020000" pos="0.460000 -0.540000 0.020000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_leg_0" type="box" size="0.020000 0.020000 0.430000" pos="0.460000 -0.540000 0.470000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_foot_1" type="cylinder" size="0.024000 0.007000" pos="0.748000 -0.540000 0.007000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_stem_1" type="cylinder" size="0.008000 0.020000" pos="0.748000 -0.540000 0.020000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_leg_1" type="box" size="0.020000 0.020000 0.430000" pos="0.748000 -0.540000 0.470000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_foot_2" type="cylinder" size="0.024000 0.007000" pos="0.460000 0.140000 0.007000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_stem_2" type="cylinder" size="0.008000 0.020000" pos="0.460000 0.140000 0.020000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_leg_2" type="box" size="0.020000 0.020000 0.430000" pos="0.460000 0.140000 0.470000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_foot_3" type="cylinder" size="0.024000 0.007000" pos="0.748000 0.140000 0.007000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_stem_3" type="cylinder" size="0.008000 0.020000" pos="0.748000 0.140000 0.020000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_leg_3" type="box" size="0.020000 0.020000 0.430000" pos="0.748000 0.140000 0.470000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_rx_f_bot" type="box" size="0.164000 0.020000 0.020000" pos="0.604000 -0.540000 0.060000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_rx_b_bot" type="box" size="0.164000 0.020000 0.020000" pos="0.604000 0.140000 0.060000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_ry_l_bot" type="box" size="0.020000 0.360000 0.020000" pos="0.460000 -0.200000 0.060000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_ry_r_bot" type="box" size="0.020000 0.360000 0.020000" pos="0.748000 -0.200000 0.060000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_rx_f_top" type="box" size="0.164000 0.020000 0.020000" pos="0.604000 -0.540000 0.880000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_rx_b_top" type="box" size="0.164000 0.020000 0.020000" pos="0.604000 0.140000 0.880000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_ry_l_top" type="box" size="0.020000 0.360000 0.020000" pos="0.460000 -0.200000 0.880000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_ry_r_top" type="box" size="0.020000 0.360000 0.020000" pos="0.748000 -0.200000 0.880000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.760000 0.780000 0.800000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_bed" type="box" size="0.169000 0.375000 0.022500" pos="0.604000 -0.200000 0.922500" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_guide_l" type="box" size="0.009000 0.380000 0.027500" pos="0.448000 -0.200000 0.935000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.080000 0.080000 0.090000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_guide_r" type="box" size="0.009000 0.380000 0.027500" pos="0.760000 -0.200000 0.935000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.080000 0.080000 0.090000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_pallet" type="box" size="0.136500 0.150000 0.008500" pos="0.604000 -0.350600 0.953500" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.160000 0.170000 0.190000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="pallet_disk_1" type="cylinder" size="0.053000 0.008000" pos="0.603800 -0.415200 0.970000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.720000 0.740000 0.770000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="pallet_disk_2" type="cylinder" size="0.053000 0.008000" pos="0.604100 -0.286000 0.970000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.720000 0.740000 0.770000 1.000000" contype="1" conaffinity="1"/>
+    <geom name="conv_roller_front" type="cylinder" size="0.020000 0.149000" pos="0.604000 -0.570000 0.922000" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.720000 0.740000 0.770000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="conv_roller_back" type="cylinder" size="0.020000 0.149000" pos="0.604000 0.170000 0.922000" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.720000 0.740000 0.770000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="conv_btn_box" type="box" size="0.025000 0.105000 0.023000" pos="0.418000 -0.350000 0.955000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.910000 0.920000 0.930000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="conv_btn_0" type="cylinder" size="0.011000 0.007000" pos="0.387000 -0.420000 0.955000" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.860000 0.160000 0.140000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="conv_btn_1" type="cylinder" size="0.011000 0.007000" pos="0.387000 -0.375000 0.955000" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.160000 0.660000 0.280000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="conv_btn_2" type="cylinder" size="0.011000 0.007000" pos="0.387000 -0.330000 0.955000" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.940000 0.620000 0.100000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="conv_btn_3" type="cylinder" size="0.011000 0.007000" pos="0.387000 -0.285000 0.955000" quat="0.707107 0.000000 0.707107 0.000000" rgba="0.110000 0.110000 0.120000 1.000000" contype="0" conaffinity="0"/>
+    <geom name="conv_sensor" type="cylinder" size="0.015000 0.037500" pos="0.445000 -0.175000 0.975000" quat="1.000000 0.000000 0.000000 0.000000" rgba="0.550000 0.580000 0.620000 1.000000" contype="0" conaffinity="0"/>
+    <site name="rl_target" pos="-0.4363 -0.2287 0.958" size="0.018" rgba="1.0 0.25 0.15 0.75"/>
+
+    <body name="base_link" pos="0.000000 0.000000 0.880000" quat="1.000000 0.000000 0.000000 0.000000">
+      <inertial pos="-0.000008 0.003130 0.028931" mass="0.921803" fullinertia="0.001552 0.001347 0.002253 0.000000 -0.000000 -0.000001"/>
+      <geom name="g_base_link_col" type="mesh" mesh="m_base_link_col" rgba="0 0 0 0" contype="1" conaffinity="1"/>
+      <geom name="g_base_link_blue" type="mesh" mesh="m_base_link_blue" material="mat_zone_blue" contype="0" conaffinity="0"/>
+      <geom name="g_base_link_dark" type="mesh" mesh="m_base_link_dark" material="mat_zone_dark" contype="0" conaffinity="0"/>
+      <geom name="g_base_link_grey" type="mesh" mesh="m_base_link_grey" material="mat_zone_grey" contype="0" conaffinity="0"/>
+      <body name="Link1" pos="0.000000 0.000000 0.147000" quat="1.000000 0.000000 0.000000 0.000000">
+        <joint name="joint1" type="hinge" axis="0 0 1" range="-6.28000 6.28000" damping="2.5" armature="0.08" frictionloss="0.3"/>
+        <inertial pos="0.000000 -0.003255 -0.007633" mass="1.613091" fullinertia="0.005468 0.005250 0.003410 0.000000 -0.000000 -0.000098"/>
+        <geom name="g_Link1_col" type="mesh" mesh="m_Link1_col" rgba="0 0 0 0" contype="1" conaffinity="1"/>
+      <geom name="g_Link1_blue" type="mesh" mesh="m_Link1_blue" material="mat_zone_blue" contype="0" conaffinity="0"/>
+      <geom name="g_Link1_grey" type="mesh" mesh="m_Link1_grey" material="mat_zone_grey" contype="0" conaffinity="0"/>
+      <geom name="g_Link1_white" type="mesh" mesh="m_Link1_white" material="mat_zone_white" contype="0" conaffinity="0"/>
+        <body name="Link2" pos="0.000000 0.000000 0.000000" quat="0.499998 0.500000 0.500000 -0.500002">
+          <joint name="joint2" type="hinge" axis="0 0 1" range="-2.09430 1.57070" damping="2.5" armature="0.08" frictionloss="0.3"/>
+          <inertial pos="-0.213515 -0.000174 0.142532" mass="5.525028" fullinertia="0.013539 0.175351 0.171156 -0.000133 0.000001 -0.000000"/>
+          <geom name="g_Link2_col" type="mesh" mesh="m_Link2_col" rgba="0 0 0 0" contype="1" conaffinity="1"/>
+      <geom name="g_Link2_blue" type="mesh" mesh="m_Link2_blue" material="mat_zone_blue" contype="0" conaffinity="0"/>
+      <geom name="g_Link2_grey" type="mesh" mesh="m_Link2_grey" material="mat_zone_grey" contype="0" conaffinity="0"/>
+      <geom name="g_Link2_strap" type="mesh" mesh="m_Link2_strap" material="mat_zone_strap" contype="0" conaffinity="0"/>
+      <geom name="g_Link2_white" type="mesh" mesh="m_Link2_white" material="mat_zone_white" contype="0" conaffinity="0"/>
+          <body name="Link3" pos="-0.427000 -0.000349 0.000000" quat="1.000000 0.000000 0.000000 0.000000">
+            <joint name="joint3" type="hinge" axis="0 0 1" range="-2.79200 2.79200" damping="2.5" armature="0.08" frictionloss="0.3"/>
+            <inertial pos="-0.152342 0.000149 0.022683" mass="2.853894" fullinertia="0.004262 0.065130 0.064386 0.000060 0.001454 -0.000001"/>
+            <geom name="g_Link3_col" type="mesh" mesh="m_Link3_col" rgba="0 0 0 0" contype="1" conaffinity="1"/>
+      <geom name="g_Link3_blue" type="mesh" mesh="m_Link3_blue" material="mat_zone_blue" contype="0" conaffinity="0"/>
+      <geom name="g_Link3_strap" type="mesh" mesh="m_Link3_strap" material="mat_zone_strap" contype="0" conaffinity="0"/>
+      <geom name="g_Link3_white" type="mesh" mesh="m_Link3_white" material="mat_zone_white" contype="0" conaffinity="0"/>
+            <body name="Link4" pos="-0.357000 0.000349 0.141000" quat="0.707105 0.000000 0.000000 -0.707108">
+              <joint name="joint4" type="hinge" axis="0 0 1" range="-6.28000 6.28000" damping="2.5" armature="0.08" frictionloss="0.3"/>
+              <inertial pos="0.000000 -0.002034 -0.001553" mass="0.670968" fullinertia="0.001652 0.000679 0.001612 0.000000 -0.000000 -0.000039"/>
+              <geom name="g_Link4_col" type="mesh" mesh="m_Link4_col" rgba="0 0 0 0" contype="1" conaffinity="1"/>
+      <geom name="g_Link4_blue" type="mesh" mesh="m_Link4_blue" material="mat_zone_blue" contype="0" conaffinity="0"/>
+      <geom name="g_Link4_white" type="mesh" mesh="m_Link4_white" material="mat_zone_white" contype="0" conaffinity="0"/>
+              <body name="Link5" pos="0.000000 -0.116000 0.000000" quat="0.707105 0.707108 0.000000 0.000000">
+                <joint name="joint5" type="hinge" axis="0 0 1" range="-6.28000 6.28000" damping="2.5" armature="0.08" frictionloss="0.3"/>
+                <inertial pos="0.000000 -0.006125 -0.001272" mass="0.741137" fullinertia="0.002129 0.000740 0.002088 -0.000000 0.000000 0.000054"/>
+                <geom name="g_Link5_col" type="mesh" mesh="m_Link5_col" rgba="0 0 0 0" contype="1" conaffinity="1"/>
+      <geom name="g_Link5_dark" type="mesh" mesh="m_Link5_dark" material="mat_zone_dark" contype="0" conaffinity="0"/>
+      <geom name="g_Link5_green_led" type="mesh" mesh="m_Link5_green_led" material="mat_zone_green_led" contype="0" conaffinity="0"/>
+      <geom name="g_Link5_strap" type="mesh" mesh="m_Link5_strap" material="mat_zone_strap" contype="0" conaffinity="0"/>
+      <geom name="g_Link5_white" type="mesh" mesh="m_Link5_white" material="mat_zone_white" contype="0" conaffinity="0"/>
+                <body name="Link6" pos="0.000000 0.105000 0.000000" quat="0.707105 -0.707108 0.000000 0.000000">
+                  <joint name="joint6" type="hinge" axis="0 0 1" range="-6.28000 6.28000" damping="2.5" armature="0.08" frictionloss="0.3"/>
+                  <inertial pos="0.000000 0.000094 -0.019285" mass="0.157885" fullinertia="0.000079 0.000079 0.000131 0.000000 0.000000 -0.000000"/>
+                  <geom name="g_Link6_col" type="mesh" mesh="m_Link6_col" rgba="0 0 0 0" contype="1" conaffinity="1"/>
+      <geom name="g_Link6_dark" type="mesh" mesh="m_Link6_dark" material="mat_zone_dark" contype="0" conaffinity="0"/>
+      <geom name="g_Link6_silver" type="mesh" mesh="m_Link6_silver" material="mat_zone_silver" contype="0" conaffinity="0"/>
+
+              <geom name="eef_flange" type="cylinder" size="0.036 0.006" pos="0 0 0.006" rgba="0.80 0.82 0.85 1" contype="1" conaffinity="1"/>
+              <geom name="eef_bracket_top" type="box" size="0.034 0.034 0.006" pos="0 0 0.018" rgba="0.10 0.11 0.12 1" contype="1" conaffinity="1"/>
+              <geom name="eef_bracket_side" type="box" size="0.028 0.006 0.030" pos="0.007340 0.014217 0.044000" quat="0.854040 0.000000 0.000000 0.520207" rgba="0.10 0.11 0.12 1" contype="1" conaffinity="1"/>
+              <geom name="sd_body" type="cylinder" size="0.020 0.0825" pos="-0.025232 -0.048871 0.041200" quat="0.603898 -0.367842 0.603898 0.367842" rgba="0.34 0.48 0.72 1" contype="1" conaffinity="1"/>
+              <geom name="sd_chuck" type="cylinder" size="0.013 0.021" pos="0.022021 0.042651 0.041200" quat="0.603898 -0.367842 0.603898 0.367842" rgba="0.80 0.82 0.85 1" contype="1" conaffinity="1"/>
+              <geom name="sd_red_collar" type="cylinder" size="0.009 0.013" pos="0.060558 0.117289 0.041200" quat="0.603898 -0.367842 0.603898 0.367842" rgba="0.82 0.16 0.16 1" contype="1" conaffinity="1"/>
+              <geom name="sd_bit" type="cylinder" size="0.0040 0.0725" pos="0.057346 0.111069 0.041200" quat="0.603898 -0.367842 0.603898 0.367842" rgba="0.22 0.23 0.25 1" contype="0" conaffinity="0"/>
+              <geom name="gripper_neck" type="cylinder" size="0.018 0.012" pos="0 0 0.068" rgba="0.10 0.11 0.12 1" contype="1" conaffinity="1"/>
+              <site name="screwdriver_tcp" pos="0.098500 0.170100 0.041200" quat="0.603898 -0.367842 0.603898 0.367842" size="0.006" rgba="1 0.2 0.15 0.9"/>
+              <geom name="gripper_body" type="cylinder" size="0.026 0.028" pos="0 0 0.104" rgba="0.82 0.84 0.86 1" contype="1" conaffinity="1"/>
+              <geom name="gripper_rail" type="box" size="0.029 0.013 0.008" pos="0 0 0.138" rgba="0.10 0.11 0.12 1" contype="1" conaffinity="1"/>
+              <body name="jaw_left" pos="-0.022 0 0.153">
+                <joint name="gripper_left" type="slide" axis="1 0 0" range="0.0 0.016" damping="2.0"/>
+                <inertial pos="0 0 0" mass="0.03" diaginertia="1e-5 1e-5 1e-5"/>
+                <geom name="jaw_left_geom" type="box" size="0.006 0.009 0.013" rgba="0.80 0.82 0.85 1" friction="1.5 0.01 0.001"/>
+              </body>
+              <body name="jaw_right" pos="0.022 0 0.153">
+                <joint name="gripper_right" type="slide" axis="-1 0 0" range="0.0 0.016" damping="2.0"/>
+                <inertial pos="0 0 0" mass="0.03" diaginertia="1e-5 1e-5 1e-5"/>
+                <geom name="jaw_right_geom" type="box" size="0.006 0.009 0.013" rgba="0.80 0.82 0.85 1" friction="1.5 0.01 0.001"/>
+              </body>
+              <site name="gripper_tcp" pos="0.000000 0.000000 0.165500" size="0.006" rgba="0.15 0.85 0.35 0.9"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <body name="tappe_part" pos="0.603800 -0.415200 0.988000">
+      <freejoint name="tappe_part_fj"/>
+      <inertial pos="0 0 0" mass="0.2500" diaginertia="0.000141 0.000141 0.000264"/>
+      <geom name="tappe_part_geom" type="cylinder" size="0.04600 0.01000" rgba="0.780000 0.800000 0.830000 1.000000" friction="1.2 0.01 0.001"/>
+      <geom name="tappe_part_rim" type="cylinder" size="0.02760 0.01080" rgba="0.28 0.31 0.36 1" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="screw_part" pos="0.604100 -0.286000 0.987000">
+      <freejoint name="screw_part_fj"/>
+      <inertial pos="0 0 0" mass="0.2200" diaginertia="0.000112 0.000112 0.000213"/>
+      <geom name="screw_part_geom" type="cylinder" size="0.04400 0.00900" rgba="0.580000 0.620000 0.680000 1.000000" friction="1.2 0.01 0.001"/>
+      <geom name="screw_part_rim" type="cylinder" size="0.02640 0.00972" rgba="0.28 0.31 0.36 1" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="fastened_screw_1" pos="-0.47160 -0.22850 0.40000" mocap="true">
+      <geom name="screw_vis_1" type="cylinder" size="0.0055 0.009" rgba="0.16 0.18 0.22 1" contype="0" conaffinity="0"/>
+      <geom name="screw_head_1" type="cylinder" size="0.0085 0.003" pos="0 0 0.009" rgba="0.72 0.74 0.78 1" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="fastened_screw_2" pos="-0.40070 -0.22910 0.40000" mocap="true">
+      <geom name="screw_vis_2" type="cylinder" size="0.0055 0.009" rgba="0.16 0.18 0.22 1" contype="0" conaffinity="0"/>
+      <geom name="screw_head_2" type="cylinder" size="0.0085 0.003" pos="0 0 0.009" rgba="0.72 0.74 0.78 1" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="fastened_screw_3" pos="-0.43640 -0.19430 0.40000" mocap="true">
+      <geom name="screw_vis_3" type="cylinder" size="0.0055 0.009" rgba="0.16 0.18 0.22 1" contype="0" conaffinity="0"/>
+      <geom name="screw_head_3" type="cylinder" size="0.0085 0.003" pos="0 0 0.009" rgba="0.72 0.74 0.78 1" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="fastened_screw_4" pos="-0.43660 -0.26310 0.40000" mocap="true">
+      <geom name="screw_vis_4" type="cylinder" size="0.0055 0.009" rgba="0.16 0.18 0.22 1" contype="0" conaffinity="0"/>
+      <geom name="screw_head_4" type="cylinder" size="0.0085 0.003" pos="0 0 0.009" rgba="0.72 0.74 0.78 1" contype="0" conaffinity="0"/>
+    </body>
+
+  </worldbody>
+
+  <contact>
+    <exclude body1="base_link" body2="Link1"/>
+    <exclude body1="base_link" body2="Link2"/>
+    <exclude body1="Link1" body2="Link2"/>
+    <exclude body1="Link1" body2="Link3"/>
+    <exclude body1="Link2" body2="Link3"/>
+    <exclude body1="Link2" body2="Link4"/>
+    <exclude body1="Link3" body2="Link4"/>
+    <exclude body1="Link3" body2="Link5"/>
+    <exclude body1="Link4" body2="Link5"/>
+    <exclude body1="Link4" body2="Link6"/>
+    <exclude body1="Link5" body2="Link6"/>
+    <exclude body1="Link5" body2="jaw_left"/>
+    <exclude body1="Link6" body2="jaw_left"/>
+    <exclude body1="Link6" body2="jaw_right"/>
+    <exclude body1="jaw_left" body2="jaw_right"/>
+    <exclude body1="Link5" body2="jaw_left"/>
+    <exclude body1="Link5" body2="jaw_right"/>
+    <exclude body1="jaw_left" body2="jaw_right"/>
+  </contact>
+
+  <equality>
+    <weld name="weld_tappe_part" body1="Link6" body2="tappe_part" active="false" relpose="0 0 0.176 1 0 0 0" solref="0.008 1" solimp="0.95 0.99 0.001"/>
+    <weld name="weld_screw_part" body1="Link6" body2="screw_part" active="false" relpose="0 0 0.175 1 0 0 0" solref="0.008 1" solimp="0.95 0.99 0.001"/>
+  </equality>
+
+  <actuator>
+    <position name="act_joint1" joint="joint1" kp="1800" kv="140" ctrlrange="-6.28000 6.28000" forcerange="-150.0 150.0"/>
+    <position name="act_joint2" joint="joint2" kp="2200" kv="180" ctrlrange="-2.09430 1.57070" forcerange="-150.0 150.0"/>
+    <position name="act_joint3" joint="joint3" kp="1600" kv="130" ctrlrange="-2.79200 2.79200" forcerange="-120.0 120.0"/>
+    <position name="act_joint4" joint="joint4" kp="450" kv="35" ctrlrange="-6.28000 6.28000" forcerange="-40.0 40.0"/>
+    <position name="act_joint5" joint="joint5" kp="450" kv="35" ctrlrange="-6.28000 6.28000" forcerange="-40.0 40.0"/>
+    <position name="act_joint6" joint="joint6" kp="350" kv="28" ctrlrange="-6.28000 6.28000" forcerange="-40.0 40.0"/>
+    <position name="act_grip_l" joint="gripper_left" kp="180" kv="15" ctrlrange="0 0.016" forcerange="-40 40"/>
+    <position name="act_grip_r" joint="gripper_right" kp="180" kv="15" ctrlrange="0 0.016" forcerange="-40 40"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="-0.108854 -0.412634 1.896260 0.091794 -1.618704 3.448654 0.000000 0.000000 0.603800 -0.415200 0.988000 1.000000 0.000000 0.000000 0.000000 0.604100 -0.286000 0.987000 1.000000 0.000000 0.000000 0.000000" ctrl="-0.108854 -0.412634 1.896260 0.091794 -1.618704 3.448654 0.000000 0.000000"/>
+  </keyframe>
+</mujoco>

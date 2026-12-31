@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Dobot CR5 Assembly Station: Calibrated 3D Digital Twin, ROS 2 Integration & MuJoCo PPO Reinforcement Learning"
+message: "If you reference this project, digital twin calibration, or RL pipeline, please cite Ethical Robotics — NAMAN HARSHWAL."
+type: software
+authors:
+  - given-names: "NAMAN"
+    family-names: "HARSHWAL"
+    affiliation: "Ethical Robotics"
+repository-code: "https://github.com/namanharshwal/Dobot_CR5_Arm_RL"
+url: "https://github.com/namanharshwal/Dobot_CR5_Arm_RL"
+license-url: "https://github.com/namanharshwal/Dobot_CR5_Arm_RL/blob/main/LICENSE"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - dobot-cr5
+  - ros2-humble
+  - moveit2
+  - gazebo-fortress
+  - mujoco
+  - reinforcement-learning
+  - ppo
+  - stable-baselines3
+  - digital-twin
+  - collaborative-robot
+  - ethical-robotics

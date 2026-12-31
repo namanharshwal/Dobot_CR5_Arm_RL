@@ -1,0 +1,835 @@
+<?xml version="1.0" ?>
+<!-- Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL. All Rights Reserved. -->
+<sdf version="1.11">
+  <model name="cr5_robot">
+    <joint name="world_to_cr5_base" type="fixed">
+      <pose relative_to="__model__">0 0 0.88 0 0 0</pose>
+      <parent>world</parent>
+      <child>base_link</child>
+    </joint>
+    <link name="base_link">
+      <pose relative_to="world_to_cr5_base">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-7.9448169292677095e-06 0.00312979848669993 0.0289305341801692 0 0 0</pose>
+        <mass>0.92180344159140104</mass>
+        <inertia>
+          <ixx>0.0015521844325802499</ixx>
+          <ixy>4.5797294560882597e-08</ixy>
+          <ixz>-1.8898554817139701e-07</ixz>
+          <iyy>0.0013468290665964</iyy>
+          <iyz>-1.49049888586631e-06</iyz>
+          <izz>0.0022525972882229501</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_link_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/base_link.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="base_link_blue_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/base_link_blue.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.0682 0.1488 0.3224 1.00</ambient><diffuse>0.1100 0.2400 0.5200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.35</roughness></metal></pbr></material></visual>
+      <visual name="base_link_dark_visual_1">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/base_link_dark.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.1364 0.1488 0.1674 1.00</ambient><diffuse>0.2200 0.2400 0.2700 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="base_link_grey_visual_2">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/base_link_grey.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.3472 0.3658 0.3906 1.00</ambient><diffuse>0.5600 0.5900 0.6300 1.00</diffuse><specular>0.55 0.55 0.55 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <self_collide>false</self_collide>
+    </link>
+    <joint name="joint1" type="revolute">
+      <pose relative_to="base_link">0 0 0.14699999999999999 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>Link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-6.2800000000000002</lower>
+          <upper>6.2800000000000002</upper>
+          <effort>150</effort>
+          <velocity>3.1415000000000002</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.80000000000000004</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="Link1">
+      <pose relative_to="joint1">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>1.73246183103459e-07 -0.0032545719161146702 -0.00763347019440543 0 0 0</pose>
+        <mass>1.6130907675359301</mass>
+        <inertia>
+          <ixx>0.0054678361897432396</ixx>
+          <ixy>1.55105105896333e-09</ixy>
+          <ixz>-7.4165692104342096e-08</ixz>
+          <iyy>0.0052503462172143302</iyy>
+          <iyz>-9.7884678561884796e-05</iyz>
+          <izz>0.00340956817185818</izz>
+        </inertia>
+      </inertial>
+      <collision name="Link1_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J1.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="Link1_blue_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link1_blue.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.0682 0.1488 0.3224 1.00</ambient><diffuse>0.1100 0.2400 0.5200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.35</roughness></metal></pbr></material></visual>
+      <visual name="Link1_grey_visual_1">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link1_grey.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.3472 0.3658 0.3906 1.00</ambient><diffuse>0.5600 0.5900 0.6300 1.00</diffuse><specular>0.55 0.55 0.55 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link1_white_visual_2">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link1_white.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.5518 0.5580 0.5704 1.00</ambient><diffuse>0.8900 0.9000 0.9200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <self_collide>false</self_collide>
+    </link>
+    <joint name="joint2" type="revolute">
+      <pose relative_to="Link1">0 0 0 -1.5707926536057681 1.5707926536662187 3.1415926535746808</pose>
+      <parent>Link1</parent>
+      <child>Link2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.0943000000000001</lower>
+          <upper>1.5707</upper>
+          <effort>150</effort>
+          <velocity>3.1415000000000002</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.80000000000000004</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="Link2">
+      <pose relative_to="joint2">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.213514541447242 -0.00017414582590862199 0.14253229322924299 0 0 0</pose>
+        <mass>5.5250276643130602</mass>
+        <inertia>
+          <ixx>0.0135390102321012</ixx>
+          <ixy>-0.00013279219151255699</ixy>
+          <ixz>1.08942594671362e-06</ixz>
+          <iyy>0.17535119092857901</iyy>
+          <iyz>-1.5576189440521199e-07</iyz>
+          <izz>0.171155665794094</izz>
+        </inertia>
+      </inertial>
+      <collision name="Link2_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J2.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="Link2_blue_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link2_blue.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.0682 0.1488 0.3224 1.00</ambient><diffuse>0.1100 0.2400 0.5200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.35</roughness></metal></pbr></material></visual>
+      <visual name="Link2_grey_visual_1">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link2_grey.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.3472 0.3658 0.3906 1.00</ambient><diffuse>0.5600 0.5900 0.6300 1.00</diffuse><specular>0.55 0.55 0.55 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link2_strap_visual_2">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link2_strap.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.0558 0.0558 0.0620 1.00</ambient><diffuse>0.0900 0.0900 0.1000 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link2_white_visual_3">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link2_white.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.5518 0.5580 0.5704 1.00</ambient><diffuse>0.8900 0.9000 0.9200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <self_collide>false</self_collide>
+    </link>
+    <joint name="joint3" type="revolute">
+      <pose relative_to="Link2">-0.42699999999999999 -0.00034865999999999999 0 0 0 0</pose>
+      <parent>Link2</parent>
+      <child>Link3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.7919999999999998</lower>
+          <upper>2.7919999999999998</upper>
+          <effort>120</effort>
+          <velocity>3.1415000000000002</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.80000000000000004</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="Link3">
+      <pose relative_to="joint3">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.15234166826168799 0.000149359452503151 0.022683147031187598 0 0 0</pose>
+        <mass>2.85389421082174</mass>
+        <inertia>
+          <ixx>0.00426233866492008</ixx>
+          <ixy>5.9768035389041599e-05</ixy>
+          <ixz>0.00145366515031237</ixz>
+          <iyy>0.065129511482336103</iyy>
+          <iyz>-1.3980645905709399e-06</iyz>
+          <izz>0.064386446479201498</izz>
+        </inertia>
+      </inertial>
+      <collision name="Link3_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J3.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="Link3_blue_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link3_blue.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.0682 0.1488 0.3224 1.00</ambient><diffuse>0.1100 0.2400 0.5200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.35</roughness></metal></pbr></material></visual>
+      <visual name="Link3_strap_visual_1">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link3_strap.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.0558 0.0558 0.0620 1.00</ambient><diffuse>0.0900 0.0900 0.1000 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link3_white_visual_2">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link3_white.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.5518 0.5580 0.5704 1.00</ambient><diffuse>0.8900 0.9000 0.9200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <self_collide>false</self_collide>
+    </link>
+    <joint name="joint4" type="revolute">
+      <pose relative_to="Link3">-0.35699999999999998 0.00034865999999999999 0.14099999999999999 0 0 -1.5708</pose>
+      <parent>Link3</parent>
+      <child>Link4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-6.2800000000000002</lower>
+          <upper>6.2800000000000002</upper>
+          <effort>40</effort>
+          <velocity>3.1415000000000002</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.80000000000000004</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="Link4">
+      <pose relative_to="joint4">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>5.5949717346125297e-08 -0.0020337054996644199 -0.0015532751755449299 0 0 0</pose>
+        <mass>0.67096772805851801</mass>
+        <inertia>
+          <ixx>0.0016521504869639299</ixx>
+          <ixy>6.9988406375738796e-10</ixy>
+          <ixz>-2.8273506192792701e-09</ixz>
+          <iyy>0.00067901842656462204</iyy>
+          <iyz>-3.9331196747872999e-05</iyz>
+          <izz>0.00161207334026771</izz>
+        </inertia>
+      </inertial>
+      <collision name="Link4_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J4.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="Link4_blue_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link4_blue.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.0682 0.1488 0.3224 1.00</ambient><diffuse>0.1100 0.2400 0.5200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.35</roughness></metal></pbr></material></visual>
+      <visual name="Link4_white_visual_1">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link4_white.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.5518 0.5580 0.5704 1.00</ambient><diffuse>0.8900 0.9000 0.9200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <self_collide>false</self_collide>
+    </link>
+    <joint name="joint5" type="revolute">
+      <pose relative_to="Link4">0 -0.11600000000000001 0 1.5708 0 0</pose>
+      <parent>Link4</parent>
+      <child>Link5</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-6.2800000000000002</lower>
+          <upper>6.2800000000000002</upper>
+          <effort>40</effort>
+          <velocity>3.1415000000000002</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.80000000000000004</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="Link5">
+      <pose relative_to="joint5">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>1.6683934458206798e-08 -0.0061250320043355301 -0.0012718225346786099 0 0 0</pose>
+        <mass>0.74113695474525398</mass>
+        <inertia>
+          <ixx>0.0021285833378269798</ixx>
+          <ixy>-3.0511411830295599e-08</ixy>
+          <ixz>1.84587334372261e-08</ixz>
+          <iyy>0.00073951414164133303</iyy>
+          <iyz>5.3847949801683397e-05</iyz>
+          <izz>0.0020881544904713099</izz>
+        </inertia>
+      </inertial>
+      <collision name="Link5_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J5.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="Link5_dark_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link5_dark.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.1364 0.1488 0.1674 1.00</ambient><diffuse>0.2200 0.2400 0.2700 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link5_green_led_visual_1">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link5_green_led.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.0992 0.5456 0.2604 1.00</ambient><diffuse>0.1600 0.8800 0.4200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><emissive>0.16000 0.92000 0.44000 1.00000</emissive><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link5_strap_visual_2">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link5_strap.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.0558 0.0558 0.0620 1.00</ambient><diffuse>0.0900 0.0900 0.1000 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link5_white_visual_3">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link5_white.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.5518 0.5580 0.5704 1.00</ambient><diffuse>0.8900 0.9000 0.9200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <self_collide>false</self_collide>
+    </link>
+    <joint name="joint6" type="revolute">
+      <pose relative_to="Link5">0 0.105 0 -1.5708 0 0</pose>
+      <parent>Link5</parent>
+      <child>Link6</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-6.2800000000000002</lower>
+          <upper>6.2800000000000002</upper>
+          <effort>40</effort>
+          <velocity>3.1415000000000002</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.80000000000000004</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="Link6">
+      <pose relative_to="joint6">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>4.9439698061961598e-11 9.3763228635856995e-05 -0.019285436425589001 0 0 0</pose>
+        <mass>0.15788536971738501</mass>
+        <inertia>
+          <ixx>7.94006759268348e-05</ixx>
+          <ixy>4.6621042011945001e-15</ixy>
+          <ixz>2.9441345008026498e-14</ixz>
+          <iyy>7.9169179201965699e-05</iyy>
+          <iyz>-9.6131374736542405e-08</iyz>
+          <izz>0.00013086017983504801</izz>
+        </inertia>
+      </inertial>
+      <collision name="Link6_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5/J6.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__eef_bracket_side_collision_1">
+        <pose>0.0073400000000000002 0.01422 0.043999999999999997 0 0 1.09419</pose>
+        <geometry>
+          <box>
+            <size>0.056000000000000001 0.012 0.059999999999999998</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__eef_bracket_top_collision_2">
+        <pose>0 0 0.017999999999999999 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.068000000000000005 0.068000000000000005 0.012</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__eef_flange_collision_3">
+        <pose>0 0 0.0060000000000000001 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.012</length>
+            <radius>0.035999999999999997</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__gripper_body_collision_4">
+        <pose>0 0 0.104 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.056000000000000001</length>
+            <radius>0.025999999999999999</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__gripper_jaw_l_collision_5">
+        <pose>-0.021999999999999999 0 0.153 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.012 0.017999999999999999 0.025999999999999999</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__gripper_jaw_r_collision_6">
+        <pose>0.021999999999999999 0 0.153 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.012 0.017999999999999999 0.025999999999999999</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__gripper_neck_collision_7">
+        <pose>0 0 0.068000000000000005 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.024</length>
+            <radius>0.017999999999999999</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__gripper_rail_collision_8">
+        <pose>0 0 0.13800000000000001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.058000000000000003 0.025999999999999999 0.016</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__sd_body_collision_9">
+        <pose>-0.025229999999999999 -0.048869999999999997 0.041200000000000001 -1.09419 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.16500000000000001</length>
+            <radius>0.02</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__sd_chuck_collision_10">
+        <pose>0.022020000000000001 0.04265 0.041200000000000001 -1.09419 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.042000000000000003</length>
+            <radius>0.012999999999999999</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="Link6_fixed_joint_lump__sd_red_collar_collision_11">
+        <pose>0.060560000000000003 0.11729000000000001 0.041200000000000001 -1.09419 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.025999999999999999</length>
+            <radius>0.0089999999999999993</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="Link6_dark_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link6_dark.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.1364 0.1488 0.1674 1.00</ambient><diffuse>0.2200 0.2400 0.2700 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_silver_visual_1">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/cr5_colored/Link6_silver.stl</uri>
+          </mesh>
+        </geometry>
+        <material><ambient>0.4216 0.4402 0.4650 1.00</ambient><diffuse>0.6800 0.7100 0.7500 1.00</diffuse><specular>0.55 0.55 0.55 1.0</specular><pbr><metal><metalness>0.65</metalness><roughness>0.35</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__eef_bracket_side_visual_2">
+        <pose>0.0073400000000000002 0.01422 0.043999999999999997 0 0 1.09419</pose>
+        <geometry>
+          <box>
+            <size>0.056000000000000001 0.012 0.059999999999999998</size>
+          </box>
+        </geometry>
+        <material><ambient>0.0620 0.0682 0.0744 1.00</ambient><diffuse>0.1000 0.1100 0.1200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__eef_bracket_top_visual_3">
+        <pose>0 0 0.017999999999999999 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.068000000000000005 0.068000000000000005 0.012</size>
+          </box>
+        </geometry>
+        <material><ambient>0.0620 0.0682 0.0744 1.00</ambient><diffuse>0.1000 0.1100 0.1200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__eef_flange_visual_4">
+        <pose>0 0 0.0060000000000000001 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.012</length>
+            <radius>0.035999999999999997</radius>
+          </cylinder>
+        </geometry>
+        <material><ambient>0.4464 0.4650 0.4898 1.00</ambient><diffuse>0.7200 0.7500 0.7900 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__gripper_body_visual_5">
+        <pose>0 0 0.104 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.056000000000000001</length>
+            <radius>0.025999999999999999</radius>
+          </cylinder>
+        </geometry>
+        <material><ambient>0.4836 0.4960 0.5208 1.00</ambient><diffuse>0.7800 0.8000 0.8400 1.00</diffuse><specular>0.55 0.55 0.55 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__gripper_jaw_l_visual_6">
+        <pose>-0.021999999999999999 0 0.153 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.012 0.017999999999999999 0.025999999999999999</size>
+          </box>
+        </geometry>
+        <material><ambient>0.4712 0.4836 0.5084 1.00</ambient><diffuse>0.7600 0.7800 0.8200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__gripper_jaw_r_visual_7">
+        <pose>0.021999999999999999 0 0.153 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.012 0.017999999999999999 0.025999999999999999</size>
+          </box>
+        </geometry>
+        <material><ambient>0.4712 0.4836 0.5084 1.00</ambient><diffuse>0.7600 0.7800 0.8200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__gripper_neck_visual_8">
+        <pose>0 0 0.068000000000000005 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.024</length>
+            <radius>0.017999999999999999</radius>
+          </cylinder>
+        </geometry>
+        <material><ambient>0.0620 0.0682 0.0744 1.00</ambient><diffuse>0.1000 0.1100 0.1200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__gripper_rail_visual_9">
+        <pose>0 0 0.13800000000000001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.058000000000000003 0.025999999999999999 0.016</size>
+          </box>
+        </geometry>
+        <material><ambient>0.0620 0.0682 0.0744 1.00</ambient><diffuse>0.1000 0.1100 0.1200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__sd_bit_visual_10">
+        <pose>0.057349999999999998 0.11107 0.041200000000000001 -1.09419 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.14499999999999999</length>
+            <radius>0.0040000000000000001</radius>
+          </cylinder>
+        </geometry>
+        <material><ambient>0.1240 0.1302 0.1426 1.00</ambient><diffuse>0.2000 0.2100 0.2300 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.65</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__sd_body_visual_11">
+        <pose>-0.025229999999999999 -0.048869999999999997 0.041200000000000001 -1.09419 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.16500000000000001</length>
+            <radius>0.02</radius>
+          </cylinder>
+        </geometry>
+        <material><ambient>0.1612 0.2728 0.4464 1.00</ambient><diffuse>0.2600 0.4400 0.7200 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__sd_chuck_visual_12">
+        <pose>0.022020000000000001 0.04265 0.041200000000000001 -1.09419 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.042000000000000003</length>
+            <radius>0.012999999999999999</radius>
+          </cylinder>
+        </geometry>
+        <material><ambient>0.4836 0.4960 0.5208 1.00</ambient><diffuse>0.7800 0.8000 0.8400 1.00</diffuse><specular>0.55 0.55 0.55 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <visual name="Link6_fixed_joint_lump__sd_red_collar_visual_13">
+        <pose>0.060560000000000003 0.11729000000000001 0.041200000000000001 -1.09419 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.025999999999999999</length>
+            <radius>0.0089999999999999993</radius>
+          </cylinder>
+        </geometry>
+        <material><ambient>0.5084 0.0868 0.0868 1.00</ambient><diffuse>0.8200 0.1400 0.1400 1.00</diffuse><specular>0.25 0.25 0.25 1.0</specular><pbr><metal><metalness>0.18</metalness><roughness>0.52</roughness></metal></pbr></material></visual>
+      <self_collide>false</self_collide>
+    </link>
+    <plugin name="ign_ros2_control::IgnitionROS2ControlPlugin" filename="ign_ros2_control-system">
+      <parameters>~/dobot_cr5_ws/src/cr5_lab_description/config/ros2_controllers_gz.yaml</parameters>
+    </plugin>
+    <frame name="eef_bracket_side_joint" attached_to="Link6">
+      <pose>0.0073400000000000002 0.01422 0.043999999999999997 0 0 1.09419</pose>
+    </frame>
+    <frame name="eef_bracket_side" attached_to="eef_bracket_side_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="eef_bracket_top_joint" attached_to="Link6">
+      <pose>0 0 0.017999999999999999 0 0 0</pose>
+    </frame>
+    <frame name="eef_bracket_top" attached_to="eef_bracket_top_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="eef_flange_joint" attached_to="Link6">
+      <pose>0 0 0.0060000000000000001 0 0 0</pose>
+    </frame>
+    <frame name="eef_flange" attached_to="eef_flange_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="gripper_body_joint" attached_to="Link6">
+      <pose>0 0 0.104 0 0 0</pose>
+    </frame>
+    <frame name="gripper_body" attached_to="gripper_body_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="gripper_jaw_l_joint" attached_to="Link6">
+      <pose>-0.021999999999999999 0 0.153 0 0 0</pose>
+    </frame>
+    <frame name="gripper_jaw_l" attached_to="gripper_jaw_l_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="gripper_jaw_r_joint" attached_to="Link6">
+      <pose>0.021999999999999999 0 0.153 0 0 0</pose>
+    </frame>
+    <frame name="gripper_jaw_r" attached_to="gripper_jaw_r_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="gripper_neck_joint" attached_to="Link6">
+      <pose>0 0 0.068000000000000005 0 0 0</pose>
+    </frame>
+    <frame name="gripper_neck" attached_to="gripper_neck_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="gripper_rail_joint" attached_to="Link6">
+      <pose>0 0 0.13800000000000001 0 0 0</pose>
+    </frame>
+    <frame name="gripper_rail" attached_to="gripper_rail_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="gripper_tcp_joint" attached_to="Link6">
+      <pose>0 0 0.16550000000000001 0 0 0</pose>
+    </frame>
+    <frame name="gripper_tcp" attached_to="gripper_tcp_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="screwdriver_tcp_joint" attached_to="Link6">
+      <pose>0.098500000000000004 0.1701 0.041200000000000001 -3.1415926535746803 1.5707926537266703 -2.0474026535709138</pose>
+    </frame>
+    <frame name="screwdriver_tcp" attached_to="screwdriver_tcp_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="sd_bit_joint" attached_to="Link6">
+      <pose>0.057349999999999998 0.11107 0.041200000000000001 -3.1415926535746803 1.5707926537266703 -2.0474026535709138</pose>
+    </frame>
+    <frame name="sd_bit" attached_to="sd_bit_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="sd_body_joint" attached_to="Link6">
+      <pose>-0.025229999999999999 -0.048869999999999997 0.041200000000000001 -3.1415926535746803 1.5707926537266703 -2.0474026535709138</pose>
+    </frame>
+    <frame name="sd_body" attached_to="sd_body_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="sd_chuck_joint" attached_to="Link6">
+      <pose>0.022020000000000001 0.04265 0.041200000000000001 -3.1415926535746803 1.5707926537266703 -2.0474026535709138</pose>
+    </frame>
+    <frame name="sd_chuck" attached_to="sd_chuck_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="sd_red_collar_joint" attached_to="Link6">
+      <pose>0.060560000000000003 0.11729000000000001 0.041200000000000001 -3.1415926535746803 1.5707926537266703 -2.0474026535709138</pose>
+    </frame>
+    <frame name="sd_red_collar" attached_to="sd_red_collar_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+  </model>
+</sdf>

@@ -1,0 +1,11 @@
+{
+  "task": "pick_place",
+  "timesteps": 320000,
+  "n_envs": 8,
+  "train_seconds": 293.86,
+  "fps": 1089.0,
+  "best_mean_reward": -197.729,
+  "model_path": "runs/unload_pallet/best_model.zip",
+  "vec_norm_path": "runs/unload_pallet/vec_normalize.pkl",
+  "_copyright": "Copyright (c) 2026 Ethical Robotics \u2014 NAMAN HARSHWAL. All Rights Reserved."
+}

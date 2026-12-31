@@ -1,0 +1,116 @@
+{
+  "total_stages": 12,
+  "succeeded_stages": 12,
+  "success_rate": 1.0,
+  "stages": [
+    {
+      "stage": "1_PICK_PLACE_PART1",
+      "policy": "pick_place_ppo",
+      "success": true,
+      "has_grasped": true,
+      "final_err_mm": 37.36,
+      "steps": 57,
+      "collision_steps": 0
+    },
+    {
+      "stage": "2_PICK_PLACE_PART2",
+      "policy": "pick_place_ppo",
+      "success": true,
+      "has_grasped": true,
+      "final_err_mm": 20.86,
+      "steps": 62,
+      "collision_steps": 0
+    },
+    {
+      "stage": "3_STACK_SCREW_PART",
+      "policy": "pick_place_ppo",
+      "success": true,
+      "has_grasped": true,
+      "final_err_mm": 12.43,
+      "steps": 30,
+      "collision_steps": 0
+    },
+    {
+      "stage": "4.1a_PICK_SCREW_1",
+      "policy": "assembly_reach_ppo",
+      "success": true,
+      "final_err_mm": 16.02,
+      "tool_align": 0.946,
+      "steps": 18,
+      "collision_steps": 0
+    },
+    {
+      "stage": "4.1b_FASTEN_SCREW_1",
+      "policy": "assembly_reach_ppo",
+      "success": true,
+      "final_err_mm": 14.91,
+      "tool_align": 0.964,
+      "steps": 12,
+      "collision_steps": 0
+    },
+    {
+      "stage": "4.2a_PICK_SCREW_2",
+      "policy": "assembly_reach_ppo",
+      "success": true,
+      "final_err_mm": 14.55,
+      "tool_align": 0.982,
+      "steps": 11,
+      "collision_steps": 0
+    },
+    {
+      "stage": "4.2b_FASTEN_SCREW_2",
+      "policy": "assembly_reach_ppo",
+      "success": true,
+      "final_err_mm": 14.0,
+      "tool_align": 0.935,
+      "steps": 13,
+      "collision_steps": 0
+    },
+    {
+      "stage": "4.3a_PICK_SCREW_3",
+      "policy": "assembly_reach_ppo",
+      "success": true,
+      "final_err_mm": 15.53,
+      "tool_align": 0.99,
+      "steps": 12,
+      "collision_steps": 1
+    },
+    {
+      "stage": "4.3b_FASTEN_SCREW_3",
+      "policy": "assembly_reach_ppo",
+      "success": true,
+      "final_err_mm": 12.22,
+      "tool_align": 0.93,
+      "steps": 15,
+      "collision_steps": 0
+    },
+    {
+      "stage": "4.4a_PICK_SCREW_4",
+      "policy": "assembly_reach_ppo",
+      "success": true,
+      "final_err_mm": 14.59,
+      "tool_align": 0.989,
+      "steps": 12,
+      "collision_steps": 0
+    },
+    {
+      "stage": "4.4b_FASTEN_SCREW_4",
+      "policy": "assembly_reach_ppo",
+      "success": true,
+      "final_err_mm": 14.58,
+      "tool_align": 0.929,
+      "steps": 13,
+      "collision_steps": 0
+    },
+    {
+      "stage": "5_UNLOAD_FINISHED_PART",
+      "policy": "unload_pallet_ppo+assembly_reach_ppo",
+      "success": true,
+      "has_grasped": true,
+      "final_err_mm": 23.53,
+      "steps": 117,
+      "collision_steps": 0
+    }
+  ],
+  "_copyright": "Copyright (c) 2026 Ethical Robotics \u2014 NAMAN HARSHWAL. All Rights Reserved."
+}

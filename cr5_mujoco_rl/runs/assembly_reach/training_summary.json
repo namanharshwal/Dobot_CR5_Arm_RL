@@ -1,0 +1,12 @@
+{
+  "task": "assembly_reach",
+  "timesteps": 480000,
+  "n_envs": 8,
+  "success_tol_m": 0.03,
+  "train_seconds": 245.6,
+  "fps": 1954.4,
+  "best_mean_reward": 29.365,
+  "model_path": "runs/assembly_reach/best_model.zip",
+  "vec_norm_path": "runs/assembly_reach/vec_normalize.pkl",
+  "_copyright": "Copyright (c) 2026 Ethical Robotics \u2014 NAMAN HARSHWAL. All Rights Reserved."
+}

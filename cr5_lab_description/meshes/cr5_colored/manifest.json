@@ -1,0 +1,247 @@
+{
+  "base_link": [
+    {
+      "zone": "blue",
+      "file": "base_link_blue.stl",
+      "rgba": [
+        0.11,
+        0.24,
+        0.52,
+        1.0
+      ],
+      "faces": 450
+    },
+    {
+      "zone": "dark",
+      "file": "base_link_dark.stl",
+      "rgba": [
+        0.22,
+        0.24,
+        0.27,
+        1.0
+      ],
+      "faces": 732
+    },
+    {
+      "zone": "grey",
+      "file": "base_link_grey.stl",
+      "rgba": [
+        0.56,
+        0.59,
+        0.63,
+        1.0
+      ],
+      "faces": 3602
+    }
+  ],
+  "Link1": [
+    {
+      "zone": "blue",
+      "file": "Link1_blue.stl",
+      "rgba": [
+        0.11,
+        0.24,
+        0.52,
+        1.0
+      ],
+      "faces": 2249
+    },
+    {
+      "zone": "grey",
+      "file": "Link1_grey.stl",
+      "rgba": [
+        0.56,
+        0.59,
+        0.63,
+        1.0
+      ],
+      "faces": 4001
+    },
+    {
+      "zone": "white",
+      "file": "Link1_white.stl",
+      "rgba": [
+        0.89,
+        0.9,
+        0.92,
+        1.0
+      ],
+      "faces": 746
+    }
+  ],
+  "Link2": [
+    {
+      "zone": "blue",
+      "file": "Link2_blue.stl",
+      "rgba": [
+        0.11,
+        0.24,
+        0.52,
+        1.0
+      ],
+      "faces": 268
+    },
+    {
+      "zone": "grey",
+      "file": "Link2_grey.stl",
+      "rgba": [
+        0.56,
+        0.59,
+        0.63,
+        1.0
+      ],
+      "faces": 3966
+    },
+    {
+      "zone": "strap",
+      "file": "Link2_strap.stl",
+      "rgba": [
+        0.09,
+        0.09,
+        0.1,
+        1.0
+      ],
+      "faces": 192
+    },
+    {
+      "zone": "white",
+      "file": "Link2_white.stl",
+      "rgba": [
+        0.89,
+        0.9,
+        0.92,
+        1.0
+      ],
+      "faces": 4500
+    }
+  ],
+  "Link3": [
+    {
+      "zone": "blue",
+      "file": "Link3_blue.stl",
+      "rgba": [
+        0.11,
+        0.24,
+        0.52,
+        1.0
+      ],
+      "faces": 1472
+    },
+    {
+      "zone": "strap",
+      "file": "Link3_strap.stl",
+      "rgba": [
+        0.09,
+        0.09,
+        0.1,
+        1.0
+      ],
+      "faces": 144
+    },
+    {
+      "zone": "white",
+      "file": "Link3_white.stl",
+      "rgba": [
+        0.89,
+        0.9,
+        0.92,
+        1.0
+      ],
+      "faces": 4190
+    }
+  ],
+  "Link4": [
+    {
+      "zone": "blue",
+      "file": "Link4_blue.stl",
+      "rgba": [
+        0.11,
+        0.24,
+        0.52,
+        1.0
+      ],
+      "faces": 2366
+    },
+    {
+      "zone": "white",
+      "file": "Link4_white.stl",
+      "rgba": [
+        0.89,
+        0.9,
+        0.92,
+        1.0
+      ],
+      "faces": 3044
+    }
+  ],
+  "Link5": [
+    {
+      "zone": "dark",
+      "file": "Link5_dark.stl",
+      "rgba": [
+        0.22,
+        0.24,
+        0.27,
+        1.0
+      ],
+      "faces": 1447
+    },
+    {
+      "zone": "green_led",
+      "file": "Link5_green_led.stl",
+      "rgba": [
+        0.16,
+        0.88,
+        0.42,
+        1.0
+      ],
+      "faces": 866
+    },
+    {
+      "zone": "strap",
+      "file": "Link5_strap.stl",
+      "rgba": [
+        0.09,
+        0.09,
+        0.1,
+        1.0
+      ],
+      "faces": 563
+    },
+    {
+      "zone": "white",
+      "file": "Link5_white.stl",
+      "rgba": [
+        0.89,
+        0.9,
+        0.92,
+        1.0
+      ],
+      "faces": 5608
+    }
+  ],
+  "Link6": [
+    {
+      "zone": "dark",
+      "file": "Link6_dark.stl",
+      "rgba": [
+        0.22,
+        0.24,
+        0.27,
+        1.0
+      ],
+      "faces": 879
+    },
+    {
+      "zone": "silver",
+      "file": "Link6_silver.stl",
+      "rgba": [
+        0.68,
+        0.71,
+        0.75,
+        1.0
+      ],
+      "faces": 5691
+    }
+  ]
+}

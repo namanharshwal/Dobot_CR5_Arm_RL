@@ -1,0 +1,153 @@
+# Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL. All Rights Reserved.
+# Single source of truth for the NIMS University Dobot CR5 Assembly Station digital twin.
+# World frame: origin (0, 0, 0) on the lab floor directly below CR5 base_link.
+#   +X = right (toward conveyor/pallet stand)
+#   +Y = rear  (toward back wall / screw feeder)
+#   +Z = up    (tabletop top surface at Z = 0.880 m)
+#
+# Calibration sources:
+#   - [measured:point.json] Derived to ~1 mm from FK of ~/dobot_cr5_ws/projects/dobot/Assembly/point.json
+#   - [estimated:photos]    Scaled visually from IMG_20261204_*.jpg against known jig/pallet center spacings
+
+robot:
+  name: cr5_lab
+  base_world_xyz: [0.0, 0.0, 0.880]     # [estimated:photos] 0.04m feet + 0.84m cabinet = 0.88m tabletop
+  base_world_rpy: [0.0, 0.0, 0.0]
+  # Real CR5 datasheet specs (joint torque Nm is NOT published by Dobot; estimated from 5 kg / 900 mm class)
+  payload_kg: 5.0
+  reach_m: 0.900
+  repeatability_m: 0.00002
+  joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+  joint_effort_nm: [150.0, 150.0, 120.0, 40.0, 40.0, 40.0]   # [estimated] class-typical cobot torque limits
+  joint_velocity_rad_s: [3.1415, 3.1415, 3.1415, 3.1415, 3.1415, 3.1415]
+  # Home joint pose P1 from Assembly/point.json (radians)
+  home_joints_deg: [-6.2369, -23.6422, 108.6477, 5.2594, -92.7449, 197.5933]
+  safety_joints_deg: [70.5858, -43.3794, 117.1269, 13.1541, -90.5853, 275.7273]
+
+tool:
+  # [measured:point.json] T1 vertical pneumatic gripper offset along Link6 +Z
+  gripper_tcp_in_link6: [0.0, 0.0, 0.1655]
+  # [measured:point.json] Electric screwdriver bit tip offset in Link6 frame (derived from P57, P60..P66 vs TAPPE jig)
+  screwdriver_tcp_in_link6: [0.0985, 0.1701, 0.0412]
+  # Screwdriver mounting angle in Link6 XY plane (~27.3 deg from +Y toward +X, matching P55..P66 ry=27.83 deg)
+  screwdriver_axis_in_link6: [0.459, 0.889, 0.0]
+
+cabinet:
+  # Main NIMS Assembly Station cabinet (black steel panels + silver 80/20 aluminum extrusion frame)
+  x_min: -0.820          # [estimated:photos]
+  x_max:  0.280          # [estimated:photos] total width = 1.100 m
+  y_min: -0.420          # [estimated:photos]
+  y_max:  0.300          # [estimated:photos] total depth = 0.720 m
+  foot_height: 0.040     # [estimated:photos] threaded leveling feet
+  top_thickness: 0.040   # [estimated:photos] black steel tabletop + upper extrusion rail
+  z_top: 0.880           # [estimated:photos] tabletop top surface
+  profile_size: 0.040    # 40x40 mm aluminum T-slot extrusion
+  controller_box:
+    size: [0.24, 0.44, 0.42]
+    center_xyz: [0.01, -0.05, 0.29]   # white CR5 controller visible inside acrylic door
+  frl_regulator:
+    # Pneumatic FRL regulator mounted on lower-right exterior side panel
+    center_xyz: [0.325, -0.10, 0.23]
+    size: [0.075, 0.18, 0.19]
+
+fixtures:
+  # All tabletop fixtures rest on Z = 0.880 m (world frame) unless otherwise noted.
+  tappe_jig:
+    # [measured:point.json] Left circular machined aluminum jig (center from P6/P7/P69 & screw circle center)
+    center_xy: [-0.4363, -0.2287]
+    radius: 0.056          # [estimated:photos] ~112 mm OD
+    height: 0.062          # [estimated:photos] jig body height (part top reaches ~0.078 m above table)
+    bolt_circle_radius: 0.035
+    screw_holes_xy:        # [measured:point.json] P60, P62, P64, P66 screwdriver tip targets
+      - [-0.4716, -0.2285]
+      - [-0.4007, -0.2291]
+      - [-0.4364, -0.1943]
+      - [-0.4366, -0.2631]
+    screw_target_z_rel: 0.078
+
+  screw_jig:
+    # [measured:point.json] Right circular machined aluminum jig (center from P31/P51)
+    center_xy: [-0.2800, -0.2217]
+    radius: 0.056          # [estimated:photos] ~112 mm OD
+    height: 0.062          # [estimated:photos]
+    part_top_z_rel: 0.078
+
+  screw_feeder:
+    # [measured:point.json] Chute pickup point P57 screwdriver tip = (-0.6555, +0.0924, +0.0815)
+    pick_tip_rel: [-0.6555, 0.0924, 0.0815]
+    base_center_xy: [-0.665, 0.175]
+    base_size: [0.165, 0.215, 0.024]
+    body_size: [0.130, 0.185, 0.130]
+
+  sensor_box:
+    # [estimated:photos] White laser/optical sensor counter box with red LED "0" readout
+    center_xy: [-0.365, 0.105]
+    base_size: [0.135, 0.145, 0.018]
+    body_size: [0.105, 0.115, 0.072]
+
+  stack_light:
+    # [estimated:photos] Front-left 3-tier red/amber/green signal tower
+    center_xy: [-0.735, -0.345]
+    base_radius: 0.044
+    base_height: 0.024
+    pole_radius: 0.022
+    pole_height: 0.145
+    tier_radius: 0.028
+    tier_height: 0.048
+
+  estop_box:
+    # [estimated:photos] Front-right yellow/red emergency stop box
+    center_xy: [0.185, -0.355]
+    box_size: [0.076, 0.076, 0.055]
+    button_radius: 0.021
+    button_height: 0.024
+
+conveyor:
+  # Right-side freestanding aluminum-extrusion pallet conveyor stand
+  x_min: 0.440             # [estimated:photos] gap of 0.16m from main cabinet
+  x_max: 0.768             # [estimated:photos] width = 0.328 m
+  y_min: -0.560            # [estimated:photos] extends slightly in front of cabinet
+  y_max:  0.160            # [estimated:photos] length = 0.720 m
+  foot_height: 0.040
+  profile_size: 0.040
+  frame_top_z: 0.900       # aluminum support rails top
+  bed_top_z: 0.945         # black steel conveyor bed top
+  pallet_top_z: 0.962      # black carrier pallet plate top
+  disk_radius: 0.053       # [estimated:photos]
+  disk_height: 0.016       # disk top = 0.978 m (0.098 m above main tabletop; P4 pick tip = 0.108 m)
+  part_1_xy: [0.6038, -0.4152]   # [measured:point.json] P4
+  part_2_xy: [0.6041, -0.2860]   # [measured:point.json] P29
+  button_box:
+    center_xyz: [0.418, -0.350, 0.955]
+    size: [0.050, 0.210, 0.046]
+  sensor_post:
+    center_xyz: [0.445, -0.175, 0.975]
+    radius: 0.015
+    length: 0.075
+
+workpieces:
+  # Movable assembly parts sitting on conveyor pallets at reset
+  tappe_part:
+    radius: 0.046
+    height: 0.020
+    mass: 0.25
+    start_xyz: [0.6038, -0.4152, 0.988]   # resting on PART_1 disk top (0.978 + 0.010)
+  screw_part:
+    radius: 0.044
+    height: 0.018
+    mass: 0.22
+    start_xyz: [0.6041, -0.2860, 0.987]   # resting on PART_2 disk top (0.978 + 0.009)
+
+room:
+  floor_size: [6.0, 6.0]
+  back_wall_y: 0.620
+  back_wall_height: 3.00
+  hazard_tape_front:
+    start_xy: [0.55, -1.05]
+    size_xy: [0.95, 0.055]
+  amr_dock:
+    # Black steel docking bracket seen on the floor in front-right of conveyor stand
+    center_xy: [0.76, -0.78]
+    width_x: 0.42
+    depth_y: 0.28
+    height: 0.34

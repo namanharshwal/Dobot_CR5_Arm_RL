@@ -1,0 +1,1557 @@
+<?xml version="1.0" ?>
+<!-- Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL. All Rights Reserved. -->
+<sdf version="1.7">
+  <world name="nims_assembly_lab">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="ignition-gazebo-contact-system" name="ignition::gazebo::systems::Contact"/>
+
+    <scene>
+      <ambient>0.65 0.66 0.68 1.0</ambient>
+      <background>0.78 0.80 0.84 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>-0.25 -2.45 1.55 0 0.24 1.50</pose>
+      </camera>
+    </gui>
+
+    <light type="directional" name="lab_overhead_key">
+      <cast_shadows>true</cast_shadows>
+      <pose>0.2 -1.2 3.2 0 0 0</pose>
+      <diffuse>0.92 0.92 0.90 1</diffuse>
+      <specular>0.35 0.35 0.35 1</specular>
+      <direction>-0.15 0.35 -0.92</direction>
+    </light>
+    <light type="point" name="lab_fill_left">
+      <pose>-1.4 -0.9 2.4 0 0 0</pose>
+      <diffuse>0.55 0.56 0.60 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>10</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.02</quadratic></attenuation>
+    </light>
+    <light type="point" name="lab_fill_right">
+      <pose>1.4 -0.8 2.4 0 0 0</pose>
+      <diffuse>0.52 0.54 0.58 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>10</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.02</quadratic></attenuation>
+    </light>
+
+    <model name="lab_floor">
+      <static>true</static>
+      <pose>0.00000 0.00000 -0.02000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>6.00000 6.00000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.870 0.860 0.840 1.000</ambient>
+            <diffuse>0.870 0.860 0.840 1.000</diffuse>
+            <specular>0.18 0.18 0.18 1.0</specular>
+            <pbr><metal><albedo_map>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/lab_floor_tile.png</albedo_map><roughness>0.65</roughness></metal></pbr>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>6.00000 6.00000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="lab_back_wall">
+      <static>true</static>
+      <pose>-0.10000 0.62000 1.50000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>4.80000 0.04000 3.00000</size></box></geometry>
+          <material>
+            <ambient>0.850 0.860 0.880 1.000</ambient>
+            <diffuse>0.850 0.860 0.880 1.000</diffuse>
+            <specular>0.18 0.18 0.18 1.0</specular>
+            <pbr><metal><albedo_map>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/cr5_poster_wall.png</albedo_map><roughness>0.65</roughness></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="hazard_tape">
+      <static>true</static>
+      <pose>0.55000 -1.05000 0.00100 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.95000 0.05500 0.00200</size></box></geometry>
+          <material>
+            <ambient>0.900 0.740 0.100 1.000</ambient>
+            <diffuse>0.900 0.740 0.100 1.000</diffuse>
+            <specular>0.18 0.18 0.18 1.0</specular>
+            <pbr><metal><albedo_map>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/hazard_tape.png</albedo_map><roughness>0.65</roughness></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="amr_dock_base">
+      <static>true</static>
+      <pose>0.76000 -0.78000 0.01200 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.42000 0.28000 0.02400</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.42000 0.28000 0.02400</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="amr_dock_leg_l">
+      <static>true</static>
+      <pose>0.60880 -0.78000 0.14000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.23800 0.24000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.23800 0.24000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="amr_dock_leg_r">
+      <static>true</static>
+      <pose>0.91120 -0.78000 0.14000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.23800 0.24000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.23800 0.24000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="amr_dock_bar">
+      <static>true</static>
+      <pose>0.76000 -0.78000 0.26000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.60900 0.09000 0.07500</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.60900 0.09000 0.07500</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_foot_0">
+      <static>true</static>
+      <pose>-0.79500 -0.39500 0.00700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02600</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02600</radius><length>0.01400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_stem_0">
+      <static>true</static>
+      <pose>-0.79500 -0.39500 0.02000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_post_0">
+      <static>true</static>
+      <pose>-0.80100 -0.40100 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.04000 0.80000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.04000 0.80000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_foot_1">
+      <static>true</static>
+      <pose>0.25500 -0.39500 0.00700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02600</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02600</radius><length>0.01400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_stem_1">
+      <static>true</static>
+      <pose>0.25500 -0.39500 0.02000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_post_1">
+      <static>true</static>
+      <pose>0.26100 -0.40100 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.04000 0.80000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.04000 0.80000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_foot_2">
+      <static>true</static>
+      <pose>-0.79500 0.27500 0.00700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02600</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02600</radius><length>0.01400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_stem_2">
+      <static>true</static>
+      <pose>-0.79500 0.27500 0.02000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_post_2">
+      <static>true</static>
+      <pose>-0.80100 0.28100 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.04000 0.80000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.04000 0.80000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_foot_3">
+      <static>true</static>
+      <pose>0.25500 0.27500 0.00700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02600</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02600</radius><length>0.01400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_stem_3">
+      <static>true</static>
+      <pose>0.25500 0.27500 0.02000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_post_3">
+      <static>true</static>
+      <pose>0.26100 0.28100 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.04000 0.80000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.04000 0.80000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_rail_front_bot">
+      <static>true</static>
+      <pose>-0.27000 -0.40000 0.06000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>1.10000 0.04000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>1.10000 0.04000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_rail_back_bot">
+      <static>true</static>
+      <pose>-0.27000 0.28000 0.06000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>1.10000 0.04000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>1.10000 0.04000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_rail_left_bot">
+      <static>true</static>
+      <pose>-0.80000 -0.06000 0.06000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_rail_right_bot">
+      <static>true</static>
+      <pose>0.26000 -0.06000 0.06000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_rail_front_top">
+      <static>true</static>
+      <pose>-0.27000 -0.40000 0.82000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>1.10000 0.04000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>1.10000 0.04000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_rail_back_top">
+      <static>true</static>
+      <pose>-0.27000 0.28000 0.82000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>1.10000 0.04000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>1.10000 0.04000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_rail_left_top">
+      <static>true</static>
+      <pose>-0.80000 -0.06000 0.82000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_rail_right_top">
+      <static>true</static>
+      <pose>0.26000 -0.06000 0.82000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_tabletop">
+      <static>true</static>
+      <pose>-0.27000 -0.06000 0.86000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>1.10000 0.72000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.130 0.130 0.140 1.000</ambient>
+            <diffuse>0.130 0.130 0.140 1.000</diffuse>
+            <specular>0.18 0.18 0.18 1.0</specular>
+            <pbr><metal><albedo_map>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/table_black.png</albedo_map><roughness>0.65</roughness></metal></pbr>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>1.10000 0.72000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_bottom_panel">
+      <static>true</static>
+      <pose>-0.27000 -0.06000 0.06000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>1.06000 0.68000 0.02000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>1.06000 0.68000 0.02000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_back_panel">
+      <static>true</static>
+      <pose>-0.27000 0.28500 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>1.06000 0.01600 0.80000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>1.06000 0.01600 0.80000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_left_panel">
+      <static>true</static>
+      <pose>-0.80500 -0.06000 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.01600 0.68000 0.80000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.01600 0.68000 0.80000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_right_panel">
+      <static>true</static>
+      <pose>0.26500 -0.06000 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.01600 0.68000 0.80000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.01600 0.68000 0.80000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_front_top">
+      <static>true</static>
+      <pose>-0.27000 -0.40400 0.76000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>1.02000 0.01800 0.14000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>1.02000 0.01800 0.14000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_front_bot">
+      <static>true</static>
+      <pose>-0.27000 -0.40400 0.12000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>1.02000 0.01800 0.12000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>1.02000 0.01800 0.12000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_front_l">
+      <static>true</static>
+      <pose>-0.71500 -0.40400 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.13000 0.01800 0.56000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.13000 0.01800 0.56000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_front_r">
+      <static>true</static>
+      <pose>0.17500 -0.40400 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.13000 0.01800 0.56000</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.13000 0.01800 0.56000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="cab_front_window">
+      <static>true</static>
+      <pose>-0.27000 -0.40200 0.44000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.76000 0.00800 0.54000</size></box></geometry>
+          <material>
+            <ambient>0.720 0.820 0.880 0.280</ambient>
+            <diffuse>0.720 0.820 0.880 0.280</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cab_handle_l">
+      <static>true</static>
+      <pose>-0.74000 -0.42600 0.40000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.01800 0.03200 0.11000</size></box></geometry>
+          <material>
+            <ambient>0.060 0.060 0.070 1.000</ambient>
+            <diffuse>0.060 0.060 0.070 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cab_handle_r">
+      <static>true</static>
+      <pose>0.20000 -0.42600 0.40000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.01800 0.03200 0.11000</size></box></geometry>
+          <material>
+            <ambient>0.060 0.060 0.070 1.000</ambient>
+            <diffuse>0.060 0.060 0.070 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cab_banner">
+      <static>true</static>
+      <pose>-0.27000 -0.42200 0.69500 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.74000 0.00600 0.24500</size></box></geometry>
+          <material>
+            <ambient>0.920 0.930 0.940 1.000</ambient>
+            <diffuse>0.920 0.930 0.940 1.000</diffuse>
+            <specular>0.18 0.18 0.18 1.0</specular>
+            <pbr><metal><albedo_map>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/assembly_station_banner.png</albedo_map><roughness>0.65</roughness></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cr5_controller_box">
+      <static>true</static>
+      <pose>0.01000 -0.05000 0.29000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.24000 0.44000 0.42000</size></box></geometry>
+          <material>
+            <ambient>0.910 0.920 0.930 1.000</ambient>
+            <diffuse>0.910 0.920 0.930 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cr5_controller_led">
+      <static>true</static>
+      <pose>-0.07000 -0.27300 0.42000 1.57080 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00800</radius><length>0.00600</length></cylinder></geometry>
+          <material>
+            <ambient>0.150 0.500 1.000 1.000</ambient>
+            <diffuse>0.150 0.500 1.000 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+            <emissive>0.150 0.500 1.000 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="pneumatic_frl_block">
+      <static>true</static>
+      <pose>0.32500 -0.10000 0.28000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.05500 0.14000 0.04500</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="pneumatic_bowl_1">
+      <static>true</static>
+      <pose>0.32500 -0.14500 0.22000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02200</radius><length>0.09500</length></cylinder></geometry>
+          <material>
+            <ambient>0.250 0.300 0.340 0.850</ambient>
+            <diffuse>0.250 0.300 0.340 0.850</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="pneumatic_bowl_2">
+      <static>true</static>
+      <pose>0.32500 -0.05500 0.22000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02200</radius><length>0.09500</length></cylinder></geometry>
+          <material>
+            <ambient>0.250 0.300 0.340 0.850</ambient>
+            <diffuse>0.250 0.300 0.340 0.850</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="pneumatic_gauge">
+      <static>true</static>
+      <pose>0.35500 -0.10000 0.27500 0.00000 1.57080 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02200</radius><length>0.02000</length></cylinder></geometry>
+          <material>
+            <ambient>0.910 0.920 0.930 1.000</ambient>
+            <diffuse>0.910 0.920 0.930 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="tappe_jig">
+      <static>true</static>
+      <pose>-0.43630 -0.22870 0.91100 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.05600</radius><length>0.06200</length></cylinder></geometry>
+          <material>
+            <ambient>0.720 0.740 0.770 1.000</ambient>
+            <diffuse>0.720 0.740 0.770 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.05600</radius><length>0.06200</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="tappe_jig_boss">
+      <static>true</static>
+      <pose>-0.43630 -0.22870 0.94600 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02912</radius><length>0.00800</length></cylinder></geometry>
+          <material>
+            <ambient>0.820 0.840 0.860 1.000</ambient>
+            <diffuse>0.820 0.840 0.860 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="tappe_jig_pin_0">
+      <static>true</static>
+      <pose>-0.39598 -0.22870 0.94900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00350</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.550 0.570 0.600 1.000</ambient>
+            <diffuse>0.550 0.570 0.600 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="tappe_jig_pin_1">
+      <static>true</static>
+      <pose>-0.43630 -0.18838 0.94900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00350</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.550 0.570 0.600 1.000</ambient>
+            <diffuse>0.550 0.570 0.600 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="tappe_jig_pin_2">
+      <static>true</static>
+      <pose>-0.47662 -0.22870 0.94900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00350</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.550 0.570 0.600 1.000</ambient>
+            <diffuse>0.550 0.570 0.600 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="tappe_jig_pin_3">
+      <static>true</static>
+      <pose>-0.43630 -0.26902 0.94900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00350</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.550 0.570 0.600 1.000</ambient>
+            <diffuse>0.550 0.570 0.600 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="screw_jig">
+      <static>true</static>
+      <pose>-0.28000 -0.22170 0.91100 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.05600</radius><length>0.06200</length></cylinder></geometry>
+          <material>
+            <ambient>0.720 0.740 0.770 1.000</ambient>
+            <diffuse>0.720 0.740 0.770 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.05600</radius><length>0.06200</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="screw_jig_boss">
+      <static>true</static>
+      <pose>-0.28000 -0.22170 0.94600 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02912</radius><length>0.00800</length></cylinder></geometry>
+          <material>
+            <ambient>0.820 0.840 0.860 1.000</ambient>
+            <diffuse>0.820 0.840 0.860 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="screw_jig_pin_0">
+      <static>true</static>
+      <pose>-0.23968 -0.22170 0.94900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00350</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.550 0.570 0.600 1.000</ambient>
+            <diffuse>0.550 0.570 0.600 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="screw_jig_pin_1">
+      <static>true</static>
+      <pose>-0.28000 -0.18138 0.94900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00350</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.550 0.570 0.600 1.000</ambient>
+            <diffuse>0.550 0.570 0.600 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="screw_jig_pin_2">
+      <static>true</static>
+      <pose>-0.32032 -0.22170 0.94900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00350</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.550 0.570 0.600 1.000</ambient>
+            <diffuse>0.550 0.570 0.600 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="screw_jig_pin_3">
+      <static>true</static>
+      <pose>-0.28000 -0.26202 0.94900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00350</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.550 0.570 0.600 1.000</ambient>
+            <diffuse>0.550 0.570 0.600 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="screw_feeder_base">
+      <static>true</static>
+      <pose>-0.66500 0.17500 0.89200 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.16500 0.21500 0.02400</size></box></geometry>
+          <material>
+            <ambient>0.910 0.920 0.930 1.000</ambient>
+            <diffuse>0.910 0.920 0.930 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.16500 0.21500 0.02400</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="screw_feeder_body">
+      <static>true</static>
+      <pose>-0.66500 0.18500 0.96900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.13000 0.18500 0.13000</size></box></geometry>
+          <material>
+            <ambient>0.640 0.720 0.820 1.000</ambient>
+            <diffuse>0.640 0.720 0.820 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.13000 0.18500 0.13000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="screw_feeder_lid">
+      <static>true</static>
+      <pose>-0.66500 0.20000 1.04000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.11700 0.11470 0.01200</size></box></geometry>
+          <material>
+            <ambient>0.150 0.160 0.180 0.650</ambient>
+            <diffuse>0.150 0.160 0.180 0.650</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="screw_feeder_chute">
+      <static>true</static>
+      <pose>-0.65550 0.09240 0.92400 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04500 0.05500 0.06000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04500 0.05500 0.06000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="sensor_box_base">
+      <static>true</static>
+      <pose>-0.36500 0.10500 0.88900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.13500 0.14500 0.01800</size></box></geometry>
+          <material>
+            <ambient>0.910 0.920 0.930 1.000</ambient>
+            <diffuse>0.910 0.920 0.930 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.13500 0.14500 0.01800</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="sensor_box_body">
+      <static>true</static>
+      <pose>-0.36500 0.10500 0.93400 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.10500 0.11500 0.07200</size></box></geometry>
+          <material>
+            <ambient>0.910 0.920 0.930 1.000</ambient>
+            <diffuse>0.910 0.920 0.930 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.10500 0.11500 0.07200</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="sensor_box_face">
+      <static>true</static>
+      <pose>-0.36500 0.04550 0.93400 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.09660 0.00400 0.05616</size></box></geometry>
+          <material>
+            <ambient>0.180 0.280 0.580 1.000</ambient>
+            <diffuse>0.180 0.280 0.580 1.000</diffuse>
+            <specular>0.18 0.18 0.18 1.0</specular>
+            <pbr><metal><albedo_map>file://$HOME/dobot_cr5_ws/src/cr5_lab_description/meshes/textures/sensor_display.png</albedo_map><roughness>0.65</roughness></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sensor_box_led">
+      <static>true</static>
+      <pose>-0.40175 0.04350 0.91300 1.57080 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00600</radius><length>0.00600</length></cylinder></geometry>
+          <material>
+            <ambient>0.980 0.220 0.180 1.000</ambient>
+            <diffuse>0.980 0.220 0.180 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+            <emissive>0.980 0.220 0.180 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stack_base">
+      <static>true</static>
+      <pose>-0.73500 -0.34500 0.89200 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.04400</radius><length>0.02400</length></cylinder></geometry>
+          <material>
+            <ambient>0.910 0.920 0.930 1.000</ambient>
+            <diffuse>0.910 0.920 0.930 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.04400</radius><length>0.02400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="stack_pole">
+      <static>true</static>
+      <pose>-0.73500 -0.34500 0.97650 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02200</radius><length>0.14500</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02200</radius><length>0.14500</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="stack_green">
+      <static>true</static>
+      <pose>-0.73500 -0.34500 1.07300 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02800</radius><length>0.04800</length></cylinder></geometry>
+          <material>
+            <ambient>0.160 0.660 0.280 1.000</ambient>
+            <diffuse>0.160 0.660 0.280 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02800</radius><length>0.04800</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="stack_amber">
+      <static>true</static>
+      <pose>-0.73500 -0.34500 1.12100 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02800</radius><length>0.04800</length></cylinder></geometry>
+          <material>
+            <ambient>0.940 0.620 0.100 1.000</ambient>
+            <diffuse>0.940 0.620 0.100 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02800</radius><length>0.04800</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="stack_red">
+      <static>true</static>
+      <pose>-0.73500 -0.34500 1.16900 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02800</radius><length>0.04800</length></cylinder></geometry>
+          <material>
+            <ambient>0.980 0.220 0.180 1.000</ambient>
+            <diffuse>0.980 0.220 0.180 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+            <emissive>0.980 0.220 0.180 1</emissive>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02800</radius><length>0.04800</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="stack_cap">
+      <static>true</static>
+      <pose>-0.73500 -0.34500 1.20000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.03000</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.910 0.920 0.930 1.000</ambient>
+            <diffuse>0.910 0.920 0.930 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.03000</radius><length>0.01400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="estop_base">
+      <static>true</static>
+      <pose>0.18500 -0.35500 0.90750 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.07600 0.07600 0.05500</size></box></geometry>
+          <material>
+            <ambient>0.900 0.740 0.100 1.000</ambient>
+            <diffuse>0.900 0.740 0.100 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.07600 0.07600 0.05500</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="estop_button">
+      <static>true</static>
+      <pose>0.18500 -0.35500 0.94700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02100</radius><length>0.02400</length></cylinder></geometry>
+          <material>
+            <ambient>0.860 0.160 0.140 1.000</ambient>
+            <diffuse>0.860 0.160 0.140 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02100</radius><length>0.02400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_foot_0">
+      <static>true</static>
+      <pose>0.46000 -0.54000 0.00700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02400</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02400</radius><length>0.01400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_stem_0">
+      <static>true</static>
+      <pose>0.46000 -0.54000 0.02000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_leg_0">
+      <static>true</static>
+      <pose>0.46000 -0.54000 0.47000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.04000 0.86000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.04000 0.86000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_foot_1">
+      <static>true</static>
+      <pose>0.74800 -0.54000 0.00700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02400</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02400</radius><length>0.01400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_stem_1">
+      <static>true</static>
+      <pose>0.74800 -0.54000 0.02000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_leg_1">
+      <static>true</static>
+      <pose>0.74800 -0.54000 0.47000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.04000 0.86000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.04000 0.86000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_foot_2">
+      <static>true</static>
+      <pose>0.46000 0.14000 0.00700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02400</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02400</radius><length>0.01400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_stem_2">
+      <static>true</static>
+      <pose>0.46000 0.14000 0.02000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_leg_2">
+      <static>true</static>
+      <pose>0.46000 0.14000 0.47000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.04000 0.86000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.04000 0.86000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_foot_3">
+      <static>true</static>
+      <pose>0.74800 0.14000 0.00700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02400</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.02400</radius><length>0.01400</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_stem_3">
+      <static>true</static>
+      <pose>0.74800 0.14000 0.02000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.00800</radius><length>0.04000</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_leg_3">
+      <static>true</static>
+      <pose>0.74800 0.14000 0.47000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.04000 0.86000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.04000 0.86000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_rx_f_bot">
+      <static>true</static>
+      <pose>0.60400 -0.54000 0.06000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.32800 0.04000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.32800 0.04000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_rx_b_bot">
+      <static>true</static>
+      <pose>0.60400 0.14000 0.06000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.32800 0.04000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.32800 0.04000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_ry_l_bot">
+      <static>true</static>
+      <pose>0.46000 -0.20000 0.06000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_ry_r_bot">
+      <static>true</static>
+      <pose>0.74800 -0.20000 0.06000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_rx_f_top">
+      <static>true</static>
+      <pose>0.60400 -0.54000 0.88000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.32800 0.04000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.32800 0.04000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_rx_b_top">
+      <static>true</static>
+      <pose>0.60400 0.14000 0.88000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.32800 0.04000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.32800 0.04000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_ry_l_top">
+      <static>true</static>
+      <pose>0.46000 -0.20000 0.88000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_ry_r_top">
+      <static>true</static>
+      <pose>0.74800 -0.20000 0.88000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry>
+          <material>
+            <ambient>0.760 0.780 0.800 1.000</ambient>
+            <diffuse>0.760 0.780 0.800 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.04000 0.72000 0.04000</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_bed">
+      <static>true</static>
+      <pose>0.60400 -0.20000 0.92250 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.33800 0.75000 0.04500</size></box></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.33800 0.75000 0.04500</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_guide_l">
+      <static>true</static>
+      <pose>0.44800 -0.20000 0.93500 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.01800 0.76000 0.05500</size></box></geometry>
+          <material>
+            <ambient>0.080 0.080 0.090 1.000</ambient>
+            <diffuse>0.080 0.080 0.090 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.01800 0.76000 0.05500</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_guide_r">
+      <static>true</static>
+      <pose>0.76000 -0.20000 0.93500 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.01800 0.76000 0.05500</size></box></geometry>
+          <material>
+            <ambient>0.080 0.080 0.090 1.000</ambient>
+            <diffuse>0.080 0.080 0.090 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.01800 0.76000 0.05500</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_pallet">
+      <static>true</static>
+      <pose>0.60400 -0.35060 0.95350 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.27300 0.30000 0.01700</size></box></geometry>
+          <material>
+            <ambient>0.160 0.170 0.190 1.000</ambient>
+            <diffuse>0.160 0.170 0.190 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><box><size>0.27300 0.30000 0.01700</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="pallet_disk_1">
+      <static>true</static>
+      <pose>0.60380 -0.41520 0.97000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.05300</radius><length>0.01600</length></cylinder></geometry>
+          <material>
+            <ambient>0.720 0.740 0.770 1.000</ambient>
+            <diffuse>0.720 0.740 0.770 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.05300</radius><length>0.01600</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="pallet_disk_2">
+      <static>true</static>
+      <pose>0.60410 -0.28600 0.97000 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.05300</radius><length>0.01600</length></cylinder></geometry>
+          <material>
+            <ambient>0.720 0.740 0.770 1.000</ambient>
+            <diffuse>0.720 0.740 0.770 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+        <collision name="col"><geometry><cylinder><radius>0.05300</radius><length>0.01600</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="conv_roller_front">
+      <static>true</static>
+      <pose>0.60400 -0.57000 0.92200 0.00000 1.57080 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02000</radius><length>0.29800</length></cylinder></geometry>
+          <material>
+            <ambient>0.720 0.740 0.770 1.000</ambient>
+            <diffuse>0.720 0.740 0.770 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="conv_roller_back">
+      <static>true</static>
+      <pose>0.60400 0.17000 0.92200 0.00000 1.57080 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.02000</radius><length>0.29800</length></cylinder></geometry>
+          <material>
+            <ambient>0.720 0.740 0.770 1.000</ambient>
+            <diffuse>0.720 0.740 0.770 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="conv_btn_box">
+      <static>true</static>
+      <pose>0.41800 -0.35000 0.95500 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>0.05000 0.21000 0.04600</size></box></geometry>
+          <material>
+            <ambient>0.910 0.920 0.930 1.000</ambient>
+            <diffuse>0.910 0.920 0.930 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="conv_btn_0">
+      <static>true</static>
+      <pose>0.38700 -0.42000 0.95500 0.00000 1.57080 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.01100</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.860 0.160 0.140 1.000</ambient>
+            <diffuse>0.860 0.160 0.140 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="conv_btn_1">
+      <static>true</static>
+      <pose>0.38700 -0.37500 0.95500 0.00000 1.57080 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.01100</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.160 0.660 0.280 1.000</ambient>
+            <diffuse>0.160 0.660 0.280 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="conv_btn_2">
+      <static>true</static>
+      <pose>0.38700 -0.33000 0.95500 0.00000 1.57080 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.01100</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.940 0.620 0.100 1.000</ambient>
+            <diffuse>0.940 0.620 0.100 1.000</diffuse>
+            <specular>0.65 0.65 0.65 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="conv_btn_3">
+      <static>true</static>
+      <pose>0.38700 -0.28500 0.95500 0.00000 1.57080 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.01100</radius><length>0.01400</length></cylinder></geometry>
+          <material>
+            <ambient>0.110 0.110 0.120 1.000</ambient>
+            <diffuse>0.110 0.110 0.120 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="conv_sensor">
+      <static>true</static>
+      <pose>0.44500 -0.17500 0.97500 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.01500</radius><length>0.07500</length></cylinder></geometry>
+          <material>
+            <ambient>0.550 0.580 0.620 1.000</ambient>
+            <diffuse>0.550 0.580 0.620 1.000</diffuse>
+            <specular>0.25 0.25 0.25 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="tappe_part">
+      <pose>0.60380 -0.41520 0.98800 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <inertial><mass>0.2500</mass><inertia><ixx>0.000141</ixx><iyy>0.000141</iyy><izz>0.000264</izz></inertia></inertial>
+        <visual name="vis"><geometry><cylinder><radius>0.04600</radius><length>0.02000</length></cylinder></geometry>
+          <material><ambient>0.78000 0.80000 0.83000 1.00000</ambient><diffuse>0.78000 0.80000 0.83000 1.00000</diffuse><specular>0.7 0.7 0.7 1</specular></material></visual>
+        <collision name="col"><geometry><cylinder><radius>0.04600</radius><length>0.02000</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="screw_part">
+      <pose>0.60410 -0.28600 0.98700 0.00000 0.00000 0.00000</pose>
+      <link name="link">
+        <inertial><mass>0.2200</mass><inertia><ixx>0.000112</ixx><iyy>0.000112</iyy><izz>0.000213</izz></inertia></inertial>
+        <visual name="vis"><geometry><cylinder><radius>0.04400</radius><length>0.01800</length></cylinder></geometry>
+          <material><ambient>0.58000 0.62000 0.68000 1.00000</ambient><diffuse>0.58000 0.62000 0.68000 1.00000</diffuse><specular>0.7 0.7 0.7 1</specular></material></visual>
+        <collision name="col"><geometry><cylinder><radius>0.04400</radius><length>0.01800</length></cylinder></geometry></collision>
+      </link>
+    </model>
+
+  </world>
+</sdf>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL. All Rights Reserved. -->
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset><up_axis>Z_UP</up_axis></asset>
+  <library_images>
+    <image id="tex_img"><init_from>../textures/assembly_station_banner.png</init_from></image>
+  </library_images>
+  <library_effects>
+    <effect id="tex_eff">
+      <profile_COMMON>
+        <newparam sid="surf"><surface type="2D"><init_from>tex_img</init_from></surface></newparam>
+        <newparam sid="samp"><sampler2D><source>surf</source><wrap_s>CLAMP</wrap_s><wrap_t>CLAMP</wrap_t></sampler2D></newparam>
+        <technique sid="common">
+          <lambert>
+            <emission><color>0.15 0.15 0.15 1</color></emission>
+            <diffuse><texture texture="samp" texcoord="UVMap"/></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="tex_mat"><instance_effect url="#tex_eff"/></material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="quad_geom">
+      <mesh>
+        <source id="pos"><float_array id="pos_arr" count="12">-0.37000 0 -0.12250  0.37000 0 -0.12250  0.37000 0 0.12250  -0.37000 0 0.12250</float_array>
+          <technique_common><accessor source="#pos_arr" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+        <source id="nrm"><float_array id="nrm_arr" count="3">0 -1 0</float_array>
+          <technique_common><accessor source="#nrm_arr" count="1" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+        <source id="uv"><float_array id="uv_arr" count="8">0 0  1 0  1 1  0 1</float_array>
+          <technique_common><accessor source="#uv_arr" count="4" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+        <vertices id="verts"><input semantic="POSITION" source="#pos"/></vertices>
+        <triangles material="tex_mat" count="2">
+          <input semantic="VERTEX" source="#verts" offset="0"/>
+          <input semantic="NORMAL" source="#nrm" offset="1"/>
+          <input semantic="TEXCOORD" source="#uv" offset="2" set="0"/>
+          <p>0 0 0  1 0 1  2 0 2  0 0 0  2 0 2  3 0 3</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene">
+      <node id="Quad"><instance_geometry url="#quad_geom"><bind_material><technique_common><instance_material symbol="tex_mat" target="#tex_mat"><bind_vertex_input semantic="UVMap" input_semantic="TEXCOORD" input_set="0"/></instance_material></technique_common></bind_material></instance_geometry></node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#Scene"/></scene>
+</COLLADA>

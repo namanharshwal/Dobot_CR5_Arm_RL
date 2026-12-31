@@ -1,0 +1,114 @@
+NOTICE — Third-Party Attribution & Copyright Boundaries
+Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL. All Rights Reserved.
+
+This repository integrates original engineering work by Ethical Robotics
+(NAMAN HARSHWAL) with upstream open-source robotics frameworks and Dobot vendor
+SDK components. Copyright ownership is strictly separated as follows:
+
+===============================================================================
+1. Original Work — Ethical Robotics (NAMAN HARSHWAL)
+===============================================================================
+Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL. All Rights Reserved.
+
+Includes:
+  - cr5_lab_description/   (Calibrated NIMS Assembly Station digital twin,
+                            exact planar STL color clipper, PBR textures,
+                            RViz2 & Gazebo Fortress launch files, MoveIt 2
+                            lab planning-scene publisher)
+  - cr5_mujoco_rl/         (MuJoCo MJCF generator, Gymnasium reach & pick-place
+                            environments, PPO training/evaluation scripts,
+                            trained checkpoints, 12/12 full-cycle orchestrator,
+                            ROS 2 / Gazebo trajectory replay bridge)
+  - cr5_py_tasks/          (Autonomous Python MoveIt 2 multi-task &
+                            DobotStudio Pro Lua/point.json executor)
+  - cr5_cpp_tasks/         (Autonomous C++ MoveIt 2 multi-task package)
+  - scripts/               (Collision object & trajectory helper scripts)
+  - docs/media/            (Hero banner, side-by-side comparisons, training
+                            curves, animated GIFs, web-playable H.264 demos,
+                            cropped/EXIF-stripped real lab photos)
+  - Root documentation     (README.md, LICENSE, NOTICE, SECURITY.md,
+                            CONTRIBUTING.md, CITATION.cff, .gitignore)
+
+===============================================================================
+2. Upstream Vendor SDK — DOBOT_6Axis_ROS2_V4
+===============================================================================
+Source: https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4
+Copyright (c) Shenzhen Yuejiang Technology Co., Ltd. (Dobot Robotics).
+All upstream license notices, author headers, CAD/STL meshes, and READMEs
+inside DOBOT_6Axis_ROS2_V4/ are preserved intact.
+
+Ethical Robotics modifications cover 51 files in DOBOT_6Axis_ROS2_V4/ (16
+functional/bringup patches plus 35 additional files localized from Chinese to
+English so the entire repository is 100% English). Each modified file is tagged
+with:
+  "Modifications Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL.
+   Upstream notices preserved."
+
+Modified files (51 total):
+  Functional / bringup patches (16 files — 7 also localized to English):
+   1. DOBOT_6Axis_ROS2_V4/cr5_moveit/config/joint_limits.yaml
+   2. DOBOT_6Axis_ROS2_V4/cr5_moveit/launch/dobot_moveit.launch.py
+   3. DOBOT_6Axis_ROS2_V4/cra_description/urdf/cr5_robot.xacro
+   4. DOBOT_6Axis_ROS2_V4/dobot_bringup_v4/include/dobot_bringup/command.h
+   5. DOBOT_6Axis_ROS2_V4/dobot_bringup_v4/include/dobot_bringup/tcp_socket.h
+   6. DOBOT_6Axis_ROS2_V4/dobot_bringup_v4/launch/dobot_bringup_ros2.launch.py
+   7. DOBOT_6Axis_ROS2_V4/dobot_bringup_v4/src/command.cpp
+   8. DOBOT_6Axis_ROS2_V4/dobot_bringup_v4/src/cr_robot_ros2.cpp
+   9. DOBOT_6Axis_ROS2_V4/dobot_bringup_v4/src/parseTool.cpp
+  10. DOBOT_6Axis_ROS2_V4/dobot_bringup_v4/src/tcp_socket.cpp
+  11. DOBOT_6Axis_ROS2_V4/dobot_moveit/dobot_moveit/action_move_server.py
+  12. DOBOT_6Axis_ROS2_V4/dobot_moveit/dobot_moveit/joint_states.py
+  13. DOBOT_6Axis_ROS2_V4/dobot_moveit/launch/dobot_moveit.launch.py
+  14. DOBOT_6Axis_ROS2_V4/dobot_moveit/launch/moveit_demo.launch.py
+  15. DOBOT_6Axis_ROS2_V4/dobot_moveit/launch/moveit_gazebo.launch.py
+  16. DOBOT_6Axis_ROS2_V4/dobot_rviz/urdf/cr5_robot.urdf
+
+  Chinese-to-English localization only (35 additional files):
+  17. DOBOT_6Axis_ROS2_V4/README.md
+  18. DOBOT_6Axis_ROS2_V4/cr3_moveit/launch/dobot_moveit.launch.py
+  19. DOBOT_6Axis_ROS2_V4/cr3_moveit/launch/moveit_gazebo.launch.py
+  20. DOBOT_6Axis_ROS2_V4/cr5_moveit/launch/moveit_gazebo.launch.py
+  21. DOBOT_6Axis_ROS2_V4/cr7_moveit/launch/dobot_moveit.launch.py
+  22. DOBOT_6Axis_ROS2_V4/cr7_moveit/launch/moveit_gazebo.launch.py
+  23. DOBOT_6Axis_ROS2_V4/cr10_moveit/launch/dobot_moveit.launch.py
+  24. DOBOT_6Axis_ROS2_V4/cr10_moveit/launch/moveit_gazebo.launch.py
+  25. DOBOT_6Axis_ROS2_V4/cr12_moveit/launch/dobot_moveit.launch.py
+  26. DOBOT_6Axis_ROS2_V4/cr12_moveit/launch/moveit_gazebo.launch.py
+  27. DOBOT_6Axis_ROS2_V4/cr16_moveit/launch/dobot_moveit.launch.py
+  28. DOBOT_6Axis_ROS2_V4/cr16_moveit/launch/moveit_gazebo.launch.py
+  29. DOBOT_6Axis_ROS2_V4/cr20_moveit/launch/dobot_moveit.launch.py
+  30. DOBOT_6Axis_ROS2_V4/cr20_moveit/launch/moveit_gazebo.launch.py
+  31. DOBOT_6Axis_ROS2_V4/cr30h_moveit/launch/dobot_moveit.launch.py
+  32. DOBOT_6Axis_ROS2_V4/cr30h_moveit/launch/moveit_gazebo.launch.py
+  33. DOBOT_6Axis_ROS2_V4/cra_description/urdf/cr3_robot.xacro
+  34. DOBOT_6Axis_ROS2_V4/cra_description/urdf/cr7_robot.xacro
+  35. DOBOT_6Axis_ROS2_V4/cra_description/urdf/cr10_robot.xacro
+  36. DOBOT_6Axis_ROS2_V4/cra_description/urdf/cr12_robot.xacro
+  37. DOBOT_6Axis_ROS2_V4/cra_description/urdf/cr16_robot.xacro
+  38. DOBOT_6Axis_ROS2_V4/cra_description/urdf/cr20_robot.xacro
+  39. DOBOT_6Axis_ROS2_V4/cra_description/urdf/cr30h_robot.xacro
+  40. DOBOT_6Axis_ROS2_V4/cra_description/urdf/me6_robot.xacro
+  41. DOBOT_6Axis_ROS2_V4/cra_description/urdf/nova2_robot.xacro
+  42. DOBOT_6Axis_ROS2_V4/cra_description/urdf/nova5_robot.xacro
+  43. DOBOT_6Axis_ROS2_V4/dobot_bringup_v4/src/main.cpp
+  44. DOBOT_6Axis_ROS2_V4/dobot_demo/dobot_demo/demo.py
+  45. DOBOT_6Axis_ROS2_V4/dobot_gazebo/launch/gazebo_moveit.launch.py
+  46. DOBOT_6Axis_ROS2_V4/me6_moveit/launch/dobot_moveit.launch.py
+  47. DOBOT_6Axis_ROS2_V4/me6_moveit/launch/moveit_gazebo.launch.py
+  48. DOBOT_6Axis_ROS2_V4/nova2_moveit/launch/dobot_moveit.launch.py
+  49. DOBOT_6Axis_ROS2_V4/nova2_moveit/launch/moveit_gazebo.launch.py
+  50. DOBOT_6Axis_ROS2_V4/nova5_moveit/launch/dobot_moveit.launch.py
+  51. DOBOT_6Axis_ROS2_V4/nova5_moveit/launch/moveit_gazebo.launch.py
+
+===============================================================================
+3. Runtime Frameworks & Libraries (Installed Separately, Not Vendored)
+===============================================================================
+  - ROS 2 Humble Hawksbill     (Apache-2.0) — Open Robotics
+  - MoveIt 2                   (BSD-3-Clause) — PickNik / MoveIt Maintainers
+  - Gazebo Fortress (gz 6.18)  (Apache-2.0) — Open Robotics
+  - ign_ros2_control           (Apache-2.0) — ros-controls
+  - MuJoCo 3.17.0              (Apache-2.0) — Google DeepMind
+  - Gymnasium 1.4.0            (MIT) — Farama Foundation
+  - Stable-Baselines3 2.9.2    (MIT) — DLR-RM / SB3 Contributors
+  - PyTorch 2.12.1+cu130       (BSD-3-Clause) — PyTorch Contributors
+  - NumPy / Pillow / trimesh   (BSD / HPND / MIT)

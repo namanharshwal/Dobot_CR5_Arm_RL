@@ -1,0 +1,59 @@
+PROPRIETARY SOURCE-AVAILABLE LICENSE
+Ethical Robotics — NAMAN HARSHWAL
+
+Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL.
+All Rights Reserved.
+
+1. Ownership & Scope
+This license applies to all original source code, simulation assets, CAD/mesh
+colorization scripts, URDF/SDF/MJCF generators, textures, reinforcement
+learning environments, trained PPO policy checkpoints, ROS 2 task packages,
+documentation, diagrams, renders, images, GIFs, and videos authored by
+Ethical Robotics — NAMAN HARSHWAL in this repository, including but not limited
+to:
+  - cr5_lab_description/
+  - cr5_mujoco_rl/
+  - cr5_py_tasks/
+  - cr5_cpp_tasks/
+  - scripts/
+  - docs/
+  - Ethical Robotics modifications inside DOBOT_6Axis_ROS2_V4/ (explicitly
+    marked with "Modifications Copyright (c) 2026 Ethical Robotics —
+    NAMAN HARSHWAL. Upstream notices preserved.")
+
+2. Third-Party Components
+Third-party and upstream vendor code (including unmodified files inside
+DOBOT_6Axis_ROS2_V4/ and exported DobotStudio Pro project metadata inside
+dobot_projects/) remain the intellectual property of their respective copyright
+holders and are governed by their original terms and notices. See NOTICE for
+complete attribution details.
+
+3. Permitted Viewing & Non-Commercial Reference
+Permission is granted solely to view, clone, and evaluate this repository for
+educational, academic review, and personal portfolio inspection, provided that
+this copyright notice and the NOTICE file are retained intact in all copies.
+
+4. Restrictions
+Without prior written permission from Ethical Robotics — NAMAN HARSHWAL, you
+may NOT:
+  - Use original code, trained policies, digital-twin assets, or media for
+    commercial deployment, redistribution, or resale;
+  - Remove, obscure, or alter copyright, author, or attribution notices;
+  - Claim authorship over any original code, documentation, simulation model,
+    or experimental results contained herein.
+
+5. Disclaimer & Physical Robotics Safety Warranty Waiver
+THIS SOFTWARE AND ALL ASSOCIATED ROBOTICS CONFIGURATIONS, SIMULATIONS, AND
+REINFORCEMENT LEARNING POLICIES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, SAFETY, AND NONINFRINGEMENT.
+
+IN NO EVENT SHALL ETHICAL ROBOTICS OR NAMAN HARSHWAL BE LIABLE FOR ANY
+CLAIM, DAMAGES, PERSONAL INJURY, EQUIPMENT DAMAGE, OR OTHER LIABILITY ARISING
+FROM THE USE OF THIS SOFTWARE OR OPERATION OF PHYSICAL ROBOTIC HARDWARE.
+ALWAYS VERIFY WORKSPACE CLEARANCE, SPEED LIMITS, AND PHYSICAL E-STOP READINESS
+BEFORE OPERATING A REAL DOBOT CR5 MANIPULATOR.
+
+For licensing or collaboration inquiries:
+  Ethical Robotics — NAMAN HARSHWAL
+  GitHub: https://github.com/namanharshwal

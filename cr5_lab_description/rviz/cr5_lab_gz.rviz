@@ -1,0 +1,55 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.4
+      Cell Size: 0.5
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Name: Grid
+      Plane Cell Count: 12
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Description Topic:
+        Value: /lab_robot_description
+      Enabled: true
+      Name: CR5 Assembly Lab
+    - Class: rviz_default_plugins/TF
+      Enabled: false
+      Name: TF
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: RL Targets
+      Topic:
+        Value: /rl_target_markers
+  Global Options:
+    Background Color: 58; 64; 74
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.9
+      Enable Stereo Rendering:
+        Value: false
+      Focal Point:
+        X: -0.10
+        Y: -0.12
+        Z: 0.92
+      Name: Current View
+      Pitch: 0.30
+      Value: Orbit (rviz)
+      Yaw: -1.52
+Window Geometry:
+  Height: 820
+  Width: 1280

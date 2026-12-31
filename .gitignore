@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL. All Rights Reserved.
+
+# ROS 2 / colcon build artifacts
+build/
+install/
+log/
+.colcon/
+
+# Python caches & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# TensorBoard logs (keep trained model checkpoints & eval summaries)
+**/tb/
+events.out.tfevents.*
+
+# Backups, temp files, editor metadata
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets, keys, environment files, and credentials — NEVER COMMIT
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*_token*
+*secret*
+*credential*
+id_rsa*
+id_ed25519*

@@ -1,0 +1,760 @@
+<!-- Copyright (c) 2026 Ethical Robotics — NAMAN HARSHWAL. All Rights Reserved. -->
+<robot name="cr5_robot">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-7.94481692926771E-06 0.00312979848669993 0.0289305341801692" rpy="0 0 0" />
+      <mass value="0.921803441591401" />
+      <inertia ixx="0.00155218443258025" ixy="4.57972945608826E-08" ixz="-1.88985548171397E-07" iyy="0.0013468290665964" iyz="-1.49049888586631E-06" izz="0.00225259728822295" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://cr5_lab_description/meshes/cr5/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="Link1">
+    <inertial>
+      <origin xyz="1.73246183103459E-07 -0.00325457191611467 -0.00763347019440543" rpy="0 0 0" />
+      <mass value="1.61309076753593" />
+      <inertia ixx="0.00546783618974324" ixy="1.55105105896333E-09" ixz="-7.41656921043421E-08" iyy="0.00525034621721433" iyz="-9.78846785618848E-05" izz="0.00340956817185818" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://cr5_lab_description/meshes/cr5/J1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint1" type="revolute">
+    <origin xyz="0 0 0.147" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Link1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-6.28" upper="6.28" effort="150.00" velocity="3.1415" />
+  <dynamics damping="0.8" friction="0.1" /></joint>
+  <link name="Link2">
+    <inertial>
+      <origin xyz="-0.213514541447242 -0.000174145825908622 0.142532293229243" rpy="0 0 0" />
+      <mass value="5.52502766431306" />
+      <inertia ixx="0.0135390102321012" ixy="-0.000132792191512557" ixz="1.08942594671362E-06" iyy="0.175351190928579" iyz="-1.55761894405212E-07" izz="0.171155665794094" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://cr5_lab_description/meshes/cr5/J2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint2" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 1.5708 0" />
+    <parent link="Link1" />
+    <child link="Link2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.0943" upper="1.5707" effort="150.00" velocity="3.1415" />
+  <dynamics damping="0.8" friction="0.1" /></joint>
+  <link name="Link3">
+    <inertial>
+      <origin xyz="-0.152341668261688 0.000149359452503151 0.0226831470311876" rpy="0 0 0" />
+      <mass value="2.85389421082174" />
+      <inertia ixx="0.00426233866492008" ixy="5.97680353890416E-05" ixz="0.00145366515031237" iyy="0.0651295114823361" iyz="-1.39806459057094E-06" izz="0.0643864464792015" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://cr5_lab_description/meshes/cr5/J3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint3" type="revolute">
+    <origin xyz="-0.427 -0.00034866 0" rpy="0 0 0" />
+    <parent link="Link2" />
+    <child link="Link3" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.792" upper="2.792" effort="120.00" velocity="3.1415" />
+  <dynamics damping="0.8" friction="0.1" /></joint>
+  <link name="Link4">
+    <inertial>
+      <origin xyz="5.59497173461253E-08 -0.00203370549966442 -0.00155327517554493" rpy="0 0 0" />
+      <mass value="0.670967728058518" />
+      <inertia ixx="0.00165215048696393" ixy="6.99884063757388E-10" ixz="-2.82735061927927E-09" iyy="0.000679018426564622" iyz="-3.9331196747873E-05" izz="0.00161207334026771" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://cr5_lab_description/meshes/cr5/J4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint4" type="revolute">
+    <origin xyz="-0.357 0.00034866 0.141" rpy="0 0 -1.5708" />
+    <parent link="Link3" />
+    <child link="Link4" />
+    <axis xyz="0 0 1" />
+    <limit lower="-6.28" upper="6.28" effort="40.00" velocity="3.1415" />
+  <dynamics damping="0.8" friction="0.1" /></joint>
+  <link name="Link5">
+    <inertial>
+      <origin xyz="1.66839344582068E-08 -0.00612503200433553 -0.00127182253467861" rpy="0 0 0" />
+      <mass value="0.741136954745254" />
+      <inertia ixx="0.00212858333782698" ixy="-3.05114118302956E-08" ixz="1.84587334372261E-08" iyy="0.000739514141641333" iyz="5.38479498016834E-05" izz="0.00208815449047131" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://cr5_lab_description/meshes/cr5/J5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint5" type="revolute">
+    <origin xyz="0 -0.116 0" rpy="1.5708 0 0" />
+    <parent link="Link4" />
+    <child link="Link5" />
+    <axis xyz="0 0 1" />
+    <limit lower="-6.28" upper="6.28" effort="40.00" velocity="3.1415" />
+  <dynamics damping="0.8" friction="0.1" /></joint>
+  <link name="Link6">
+    <inertial>
+      <origin xyz="4.94396980619616E-11 9.3763228635857E-05 -0.019285436425589" rpy="0 0 0" />
+      <mass value="0.157885369717385" />
+      <inertia ixx="7.94006759268348E-05" ixy="4.6621042011945E-15" ixz="2.94413450080265E-14" iyy="7.91691792019657E-05" iyz="-9.61313747365424E-08" izz="0.000130860179835048" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://cr5_lab_description/meshes/cr5/J6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint6" type="revolute">
+    <origin xyz="0 0.105 0" rpy="-1.5708 0 0" />
+    <parent link="Link5" />
+    <child link="Link6" />
+    <axis xyz="0 0 1" />
+    <limit lower="-6.28" upper="6.28" effort="40.00" velocity="3.1415" />
+  <dynamics damping="0.8" friction="0.1" /></joint>
+
+  <link name="world"/>
+  <joint name="world_to_cr5_base" type="fixed"><parent link="world"/><child link="base_link"/><origin xyz="0.00000 0.00000 0.88000" rpy="0.00000 0.00000 0.00000"/></joint>
+
+  <!-- Per-zone CR5 colored visual sub-links for RViz2 -->
+  <link name="base_link_blue_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/base_link_blue.stl"/></geometry><material name="base_link_blue_vis_mat"><color rgba="0.11000 0.24000 0.52000 1.00000"/></material></visual></link>
+  <joint name="base_link_blue_vis_joint" type="fixed"><parent link="base_link"/><child link="base_link_blue_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="base_link_dark_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/base_link_dark.stl"/></geometry><material name="base_link_dark_vis_mat"><color rgba="0.22000 0.24000 0.27000 1.00000"/></material></visual></link>
+  <joint name="base_link_dark_vis_joint" type="fixed"><parent link="base_link"/><child link="base_link_dark_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="base_link_grey_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/base_link_grey.stl"/></geometry><material name="base_link_grey_vis_mat"><color rgba="0.56000 0.59000 0.63000 1.00000"/></material></visual></link>
+  <joint name="base_link_grey_vis_joint" type="fixed"><parent link="base_link"/><child link="base_link_grey_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link1_blue_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link1_blue.stl"/></geometry><material name="Link1_blue_vis_mat"><color rgba="0.11000 0.24000 0.52000 1.00000"/></material></visual></link>
+  <joint name="Link1_blue_vis_joint" type="fixed"><parent link="Link1"/><child link="Link1_blue_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link1_grey_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link1_grey.stl"/></geometry><material name="Link1_grey_vis_mat"><color rgba="0.56000 0.59000 0.63000 1.00000"/></material></visual></link>
+  <joint name="Link1_grey_vis_joint" type="fixed"><parent link="Link1"/><child link="Link1_grey_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link1_white_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link1_white.stl"/></geometry><material name="Link1_white_vis_mat"><color rgba="0.89000 0.90000 0.92000 1.00000"/></material></visual></link>
+  <joint name="Link1_white_vis_joint" type="fixed"><parent link="Link1"/><child link="Link1_white_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link2_blue_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link2_blue.stl"/></geometry><material name="Link2_blue_vis_mat"><color rgba="0.11000 0.24000 0.52000 1.00000"/></material></visual></link>
+  <joint name="Link2_blue_vis_joint" type="fixed"><parent link="Link2"/><child link="Link2_blue_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link2_grey_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link2_grey.stl"/></geometry><material name="Link2_grey_vis_mat"><color rgba="0.56000 0.59000 0.63000 1.00000"/></material></visual></link>
+  <joint name="Link2_grey_vis_joint" type="fixed"><parent link="Link2"/><child link="Link2_grey_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link2_strap_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link2_strap.stl"/></geometry><material name="Link2_strap_vis_mat"><color rgba="0.09000 0.09000 0.10000 1.00000"/></material></visual></link>
+  <joint name="Link2_strap_vis_joint" type="fixed"><parent link="Link2"/><child link="Link2_strap_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link2_white_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link2_white.stl"/></geometry><material name="Link2_white_vis_mat"><color rgba="0.89000 0.90000 0.92000 1.00000"/></material></visual></link>
+  <joint name="Link2_white_vis_joint" type="fixed"><parent link="Link2"/><child link="Link2_white_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link3_blue_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link3_blue.stl"/></geometry><material name="Link3_blue_vis_mat"><color rgba="0.11000 0.24000 0.52000 1.00000"/></material></visual></link>
+  <joint name="Link3_blue_vis_joint" type="fixed"><parent link="Link3"/><child link="Link3_blue_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link3_strap_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link3_strap.stl"/></geometry><material name="Link3_strap_vis_mat"><color rgba="0.09000 0.09000 0.10000 1.00000"/></material></visual></link>
+  <joint name="Link3_strap_vis_joint" type="fixed"><parent link="Link3"/><child link="Link3_strap_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link3_white_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link3_white.stl"/></geometry><material name="Link3_white_vis_mat"><color rgba="0.89000 0.90000 0.92000 1.00000"/></material></visual></link>
+  <joint name="Link3_white_vis_joint" type="fixed"><parent link="Link3"/><child link="Link3_white_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link4_blue_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link4_blue.stl"/></geometry><material name="Link4_blue_vis_mat"><color rgba="0.11000 0.24000 0.52000 1.00000"/></material></visual></link>
+  <joint name="Link4_blue_vis_joint" type="fixed"><parent link="Link4"/><child link="Link4_blue_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link4_white_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link4_white.stl"/></geometry><material name="Link4_white_vis_mat"><color rgba="0.89000 0.90000 0.92000 1.00000"/></material></visual></link>
+  <joint name="Link4_white_vis_joint" type="fixed"><parent link="Link4"/><child link="Link4_white_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link5_dark_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link5_dark.stl"/></geometry><material name="Link5_dark_vis_mat"><color rgba="0.22000 0.24000 0.27000 1.00000"/></material></visual></link>
+  <joint name="Link5_dark_vis_joint" type="fixed"><parent link="Link5"/><child link="Link5_dark_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link5_green_led_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link5_green_led.stl"/></geometry><material name="Link5_green_led_vis_mat"><color rgba="0.16000 0.88000 0.42000 1.00000"/></material></visual></link>
+  <joint name="Link5_green_led_vis_joint" type="fixed"><parent link="Link5"/><child link="Link5_green_led_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link5_strap_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link5_strap.stl"/></geometry><material name="Link5_strap_vis_mat"><color rgba="0.09000 0.09000 0.10000 1.00000"/></material></visual></link>
+  <joint name="Link5_strap_vis_joint" type="fixed"><parent link="Link5"/><child link="Link5_strap_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link5_white_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link5_white.stl"/></geometry><material name="Link5_white_vis_mat"><color rgba="0.89000 0.90000 0.92000 1.00000"/></material></visual></link>
+  <joint name="Link5_white_vis_joint" type="fixed"><parent link="Link5"/><child link="Link5_white_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link6_dark_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link6_dark.stl"/></geometry><material name="Link6_dark_vis_mat"><color rgba="0.22000 0.24000 0.27000 1.00000"/></material></visual></link>
+  <joint name="Link6_dark_vis_joint" type="fixed"><parent link="Link6"/><child link="Link6_dark_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="Link6_silver_vis"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/cr5_colored/Link6_silver.stl"/></geometry><material name="Link6_silver_vis_mat"><color rgba="0.68000 0.71000 0.75000 1.00000"/></material></visual></link>
+  <joint name="Link6_silver_vis_joint" type="fixed"><parent link="Link6"/><child link="Link6_silver_vis"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+
+  <!-- NIMS University Assembly Station Lab Environment -->
+  <link name="lab_floor">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="6.00000 6.00000 0.04000"/></geometry><material name="lab_floor_mat"><color rgba="0.87000 0.86000 0.84000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="6.00000 6.00000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="lab_floor_joint" type="fixed"><parent link="world"/><child link="lab_floor"/><origin xyz="0.00000 0.00000 -0.02000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="lab_back_wall"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/rviz_quads/lab_back_wall.dae"/></geometry></visual></link>
+  <joint name="lab_back_wall_joint" type="fixed"><parent link="world"/><child link="lab_back_wall"/><origin xyz="-0.10000 0.59900 1.50000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="hazard_tape">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.95000 0.05500 0.00200"/></geometry><material name="hazard_tape_mat"><color rgba="0.90000 0.74000 0.10000 1.00000"/></material></visual>
+  </link>
+  <joint name="hazard_tape_joint" type="fixed"><parent link="world"/><child link="hazard_tape"/><origin xyz="0.55000 -1.05000 0.00100" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="amr_dock_base">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.42000 0.28000 0.02400"/></geometry><material name="amr_dock_base_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.42000 0.28000 0.02400"/></geometry></collision>
+  </link>
+  <joint name="amr_dock_base_joint" type="fixed"><parent link="world"/><child link="amr_dock_base"/><origin xyz="0.76000 -0.78000 0.01200" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="amr_dock_leg_l">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.23800 0.24000"/></geometry><material name="amr_dock_leg_l_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.23800 0.24000"/></geometry></collision>
+  </link>
+  <joint name="amr_dock_leg_l_joint" type="fixed"><parent link="world"/><child link="amr_dock_leg_l"/><origin xyz="0.60880 -0.78000 0.14000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="amr_dock_leg_r">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.23800 0.24000"/></geometry><material name="amr_dock_leg_r_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.23800 0.24000"/></geometry></collision>
+  </link>
+  <joint name="amr_dock_leg_r_joint" type="fixed"><parent link="world"/><child link="amr_dock_leg_r"/><origin xyz="0.91120 -0.78000 0.14000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="amr_dock_bar">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.60900 0.09000 0.07500"/></geometry><material name="amr_dock_bar_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.60900 0.09000 0.07500"/></geometry></collision>
+  </link>
+  <joint name="amr_dock_bar_joint" type="fixed"><parent link="world"/><child link="amr_dock_bar"/><origin xyz="0.76000 -0.78000 0.26000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_foot_0">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.01400"/></geometry><material name="cab_foot_0_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.01400"/></geometry></collision>
+  </link>
+  <joint name="cab_foot_0_joint" type="fixed"><parent link="world"/><child link="cab_foot_0"/><origin xyz="-0.79500 -0.39500 0.00700" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_stem_0">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry><material name="cab_stem_0_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_stem_0_joint" type="fixed"><parent link="world"/><child link="cab_stem_0"/><origin xyz="-0.79500 -0.39500 0.02000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_post_0">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.80000"/></geometry><material name="cab_post_0_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.80000"/></geometry></collision>
+  </link>
+  <joint name="cab_post_0_joint" type="fixed"><parent link="world"/><child link="cab_post_0"/><origin xyz="-0.80100 -0.40100 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_foot_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.01400"/></geometry><material name="cab_foot_1_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.01400"/></geometry></collision>
+  </link>
+  <joint name="cab_foot_1_joint" type="fixed"><parent link="world"/><child link="cab_foot_1"/><origin xyz="0.25500 -0.39500 0.00700" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_stem_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry><material name="cab_stem_1_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_stem_1_joint" type="fixed"><parent link="world"/><child link="cab_stem_1"/><origin xyz="0.25500 -0.39500 0.02000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_post_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.80000"/></geometry><material name="cab_post_1_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.80000"/></geometry></collision>
+  </link>
+  <joint name="cab_post_1_joint" type="fixed"><parent link="world"/><child link="cab_post_1"/><origin xyz="0.26100 -0.40100 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_foot_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.01400"/></geometry><material name="cab_foot_2_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.01400"/></geometry></collision>
+  </link>
+  <joint name="cab_foot_2_joint" type="fixed"><parent link="world"/><child link="cab_foot_2"/><origin xyz="-0.79500 0.27500 0.00700" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_stem_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry><material name="cab_stem_2_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_stem_2_joint" type="fixed"><parent link="world"/><child link="cab_stem_2"/><origin xyz="-0.79500 0.27500 0.02000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_post_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.80000"/></geometry><material name="cab_post_2_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.80000"/></geometry></collision>
+  </link>
+  <joint name="cab_post_2_joint" type="fixed"><parent link="world"/><child link="cab_post_2"/><origin xyz="-0.80100 0.28100 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_foot_3">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.01400"/></geometry><material name="cab_foot_3_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.01400"/></geometry></collision>
+  </link>
+  <joint name="cab_foot_3_joint" type="fixed"><parent link="world"/><child link="cab_foot_3"/><origin xyz="0.25500 0.27500 0.00700" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_stem_3">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry><material name="cab_stem_3_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_stem_3_joint" type="fixed"><parent link="world"/><child link="cab_stem_3"/><origin xyz="0.25500 0.27500 0.02000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_post_3">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.80000"/></geometry><material name="cab_post_3_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.80000"/></geometry></collision>
+  </link>
+  <joint name="cab_post_3_joint" type="fixed"><parent link="world"/><child link="cab_post_3"/><origin xyz="0.26100 0.28100 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_rail_front_bot">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.04000 0.04000"/></geometry><material name="cab_rail_front_bot_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.04000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_rail_front_bot_joint" type="fixed"><parent link="world"/><child link="cab_rail_front_bot"/><origin xyz="-0.27000 -0.40000 0.06000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_rail_back_bot">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.04000 0.04000"/></geometry><material name="cab_rail_back_bot_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.04000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_rail_back_bot_joint" type="fixed"><parent link="world"/><child link="cab_rail_back_bot"/><origin xyz="-0.27000 0.28000 0.06000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_rail_left_bot">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry><material name="cab_rail_left_bot_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_rail_left_bot_joint" type="fixed"><parent link="world"/><child link="cab_rail_left_bot"/><origin xyz="-0.80000 -0.06000 0.06000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_rail_right_bot">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry><material name="cab_rail_right_bot_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_rail_right_bot_joint" type="fixed"><parent link="world"/><child link="cab_rail_right_bot"/><origin xyz="0.26000 -0.06000 0.06000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_rail_front_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.04000 0.04000"/></geometry><material name="cab_rail_front_top_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.04000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_rail_front_top_joint" type="fixed"><parent link="world"/><child link="cab_rail_front_top"/><origin xyz="-0.27000 -0.40000 0.82000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_rail_back_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.04000 0.04000"/></geometry><material name="cab_rail_back_top_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.04000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_rail_back_top_joint" type="fixed"><parent link="world"/><child link="cab_rail_back_top"/><origin xyz="-0.27000 0.28000 0.82000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_rail_left_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry><material name="cab_rail_left_top_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_rail_left_top_joint" type="fixed"><parent link="world"/><child link="cab_rail_left_top"/><origin xyz="-0.80000 -0.06000 0.82000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_rail_right_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry><material name="cab_rail_right_top_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_rail_right_top_joint" type="fixed"><parent link="world"/><child link="cab_rail_right_top"/><origin xyz="0.26000 -0.06000 0.82000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_tabletop">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.72000 0.04000"/></geometry><material name="cab_tabletop_mat"><color rgba="0.13000 0.13000 0.14000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.10000 0.72000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="cab_tabletop_joint" type="fixed"><parent link="world"/><child link="cab_tabletop"/><origin xyz="-0.27000 -0.06000 0.86000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_bottom_panel">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.06000 0.68000 0.02000"/></geometry><material name="cab_bottom_panel_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.06000 0.68000 0.02000"/></geometry></collision>
+  </link>
+  <joint name="cab_bottom_panel_joint" type="fixed"><parent link="world"/><child link="cab_bottom_panel"/><origin xyz="-0.27000 -0.06000 0.06000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_back_panel">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.06000 0.01600 0.80000"/></geometry><material name="cab_back_panel_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.06000 0.01600 0.80000"/></geometry></collision>
+  </link>
+  <joint name="cab_back_panel_joint" type="fixed"><parent link="world"/><child link="cab_back_panel"/><origin xyz="-0.27000 0.28500 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_left_panel">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01600 0.68000 0.80000"/></geometry><material name="cab_left_panel_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01600 0.68000 0.80000"/></geometry></collision>
+  </link>
+  <joint name="cab_left_panel_joint" type="fixed"><parent link="world"/><child link="cab_left_panel"/><origin xyz="-0.80500 -0.06000 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_right_panel">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01600 0.68000 0.80000"/></geometry><material name="cab_right_panel_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01600 0.68000 0.80000"/></geometry></collision>
+  </link>
+  <joint name="cab_right_panel_joint" type="fixed"><parent link="world"/><child link="cab_right_panel"/><origin xyz="0.26500 -0.06000 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_front_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.02000 0.01800 0.14000"/></geometry><material name="cab_front_top_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.02000 0.01800 0.14000"/></geometry></collision>
+  </link>
+  <joint name="cab_front_top_joint" type="fixed"><parent link="world"/><child link="cab_front_top"/><origin xyz="-0.27000 -0.40400 0.76000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_front_bot">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.02000 0.01800 0.12000"/></geometry><material name="cab_front_bot_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="1.02000 0.01800 0.12000"/></geometry></collision>
+  </link>
+  <joint name="cab_front_bot_joint" type="fixed"><parent link="world"/><child link="cab_front_bot"/><origin xyz="-0.27000 -0.40400 0.12000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_front_l">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.13000 0.01800 0.56000"/></geometry><material name="cab_front_l_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.13000 0.01800 0.56000"/></geometry></collision>
+  </link>
+  <joint name="cab_front_l_joint" type="fixed"><parent link="world"/><child link="cab_front_l"/><origin xyz="-0.71500 -0.40400 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_front_r">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.13000 0.01800 0.56000"/></geometry><material name="cab_front_r_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.13000 0.01800 0.56000"/></geometry></collision>
+  </link>
+  <joint name="cab_front_r_joint" type="fixed"><parent link="world"/><child link="cab_front_r"/><origin xyz="0.17500 -0.40400 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_front_window">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.76000 0.00800 0.54000"/></geometry><material name="cab_front_window_mat"><color rgba="0.72000 0.82000 0.88000 0.28000"/></material></visual>
+  </link>
+  <joint name="cab_front_window_joint" type="fixed"><parent link="world"/><child link="cab_front_window"/><origin xyz="-0.27000 -0.40200 0.44000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_handle_l">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01800 0.03200 0.11000"/></geometry><material name="cab_handle_l_mat"><color rgba="0.06000 0.06000 0.07000 1.00000"/></material></visual>
+  </link>
+  <joint name="cab_handle_l_joint" type="fixed"><parent link="world"/><child link="cab_handle_l"/><origin xyz="-0.74000 -0.42600 0.40000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_handle_r">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01800 0.03200 0.11000"/></geometry><material name="cab_handle_r_mat"><color rgba="0.06000 0.06000 0.07000 1.00000"/></material></visual>
+  </link>
+  <joint name="cab_handle_r_joint" type="fixed"><parent link="world"/><child link="cab_handle_r"/><origin xyz="0.20000 -0.42600 0.40000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cab_banner"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/rviz_quads/cab_banner.dae"/></geometry></visual></link>
+  <joint name="cab_banner_joint" type="fixed"><parent link="world"/><child link="cab_banner"/><origin xyz="-0.27000 -0.42600 0.69500" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cr5_controller_box">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.24000 0.44000 0.42000"/></geometry><material name="cr5_controller_box_mat"><color rgba="0.91000 0.92000 0.93000 1.00000"/></material></visual>
+  </link>
+  <joint name="cr5_controller_box_joint" type="fixed"><parent link="world"/><child link="cr5_controller_box"/><origin xyz="0.01000 -0.05000 0.29000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="cr5_controller_led">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.00600"/></geometry><material name="cr5_controller_led_mat"><color rgba="0.15000 0.50000 1.00000 1.00000"/></material></visual>
+  </link>
+  <joint name="cr5_controller_led_joint" type="fixed"><parent link="world"/><child link="cr5_controller_led"/><origin xyz="-0.07000 -0.27300 0.42000" rpy="1.57080 0.00000 0.00000"/></joint>
+  <link name="pneumatic_frl_block">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.05500 0.14000 0.04500"/></geometry><material name="pneumatic_frl_block_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+  </link>
+  <joint name="pneumatic_frl_block_joint" type="fixed"><parent link="world"/><child link="pneumatic_frl_block"/><origin xyz="0.32500 -0.10000 0.28000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="pneumatic_bowl_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02200" length="0.09500"/></geometry><material name="pneumatic_bowl_1_mat"><color rgba="0.25000 0.30000 0.34000 0.85000"/></material></visual>
+  </link>
+  <joint name="pneumatic_bowl_1_joint" type="fixed"><parent link="world"/><child link="pneumatic_bowl_1"/><origin xyz="0.32500 -0.14500 0.22000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="pneumatic_bowl_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02200" length="0.09500"/></geometry><material name="pneumatic_bowl_2_mat"><color rgba="0.25000 0.30000 0.34000 0.85000"/></material></visual>
+  </link>
+  <joint name="pneumatic_bowl_2_joint" type="fixed"><parent link="world"/><child link="pneumatic_bowl_2"/><origin xyz="0.32500 -0.05500 0.22000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="pneumatic_gauge">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02200" length="0.02000"/></geometry><material name="pneumatic_gauge_mat"><color rgba="0.91000 0.92000 0.93000 1.00000"/></material></visual>
+  </link>
+  <joint name="pneumatic_gauge_joint" type="fixed"><parent link="world"/><child link="pneumatic_gauge"/><origin xyz="0.35500 -0.10000 0.27500" rpy="0.00000 1.57080 0.00000"/></joint>
+  <link name="tappe_jig">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.05600" length="0.06200"/></geometry><material name="tappe_jig_mat"><color rgba="0.72000 0.74000 0.77000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.05600" length="0.06200"/></geometry></collision>
+  </link>
+  <joint name="tappe_jig_joint" type="fixed"><parent link="world"/><child link="tappe_jig"/><origin xyz="-0.43630 -0.22870 0.91100" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="tappe_jig_boss">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02912" length="0.00800"/></geometry><material name="tappe_jig_boss_mat"><color rgba="0.82000 0.84000 0.86000 1.00000"/></material></visual>
+  </link>
+  <joint name="tappe_jig_boss_joint" type="fixed"><parent link="world"/><child link="tappe_jig_boss"/><origin xyz="-0.43630 -0.22870 0.94600" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="tappe_jig_pin_0">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00350" length="0.01400"/></geometry><material name="tappe_jig_pin_0_mat"><color rgba="0.55000 0.57000 0.60000 1.00000"/></material></visual>
+  </link>
+  <joint name="tappe_jig_pin_0_joint" type="fixed"><parent link="world"/><child link="tappe_jig_pin_0"/><origin xyz="-0.39598 -0.22870 0.94900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="tappe_jig_pin_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00350" length="0.01400"/></geometry><material name="tappe_jig_pin_1_mat"><color rgba="0.55000 0.57000 0.60000 1.00000"/></material></visual>
+  </link>
+  <joint name="tappe_jig_pin_1_joint" type="fixed"><parent link="world"/><child link="tappe_jig_pin_1"/><origin xyz="-0.43630 -0.18838 0.94900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="tappe_jig_pin_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00350" length="0.01400"/></geometry><material name="tappe_jig_pin_2_mat"><color rgba="0.55000 0.57000 0.60000 1.00000"/></material></visual>
+  </link>
+  <joint name="tappe_jig_pin_2_joint" type="fixed"><parent link="world"/><child link="tappe_jig_pin_2"/><origin xyz="-0.47662 -0.22870 0.94900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="tappe_jig_pin_3">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00350" length="0.01400"/></geometry><material name="tappe_jig_pin_3_mat"><color rgba="0.55000 0.57000 0.60000 1.00000"/></material></visual>
+  </link>
+  <joint name="tappe_jig_pin_3_joint" type="fixed"><parent link="world"/><child link="tappe_jig_pin_3"/><origin xyz="-0.43630 -0.26902 0.94900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_jig">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.05600" length="0.06200"/></geometry><material name="screw_jig_mat"><color rgba="0.72000 0.74000 0.77000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.05600" length="0.06200"/></geometry></collision>
+  </link>
+  <joint name="screw_jig_joint" type="fixed"><parent link="world"/><child link="screw_jig"/><origin xyz="-0.28000 -0.22170 0.91100" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_jig_boss">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02912" length="0.00800"/></geometry><material name="screw_jig_boss_mat"><color rgba="0.82000 0.84000 0.86000 1.00000"/></material></visual>
+  </link>
+  <joint name="screw_jig_boss_joint" type="fixed"><parent link="world"/><child link="screw_jig_boss"/><origin xyz="-0.28000 -0.22170 0.94600" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_jig_pin_0">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00350" length="0.01400"/></geometry><material name="screw_jig_pin_0_mat"><color rgba="0.55000 0.57000 0.60000 1.00000"/></material></visual>
+  </link>
+  <joint name="screw_jig_pin_0_joint" type="fixed"><parent link="world"/><child link="screw_jig_pin_0"/><origin xyz="-0.23968 -0.22170 0.94900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_jig_pin_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00350" length="0.01400"/></geometry><material name="screw_jig_pin_1_mat"><color rgba="0.55000 0.57000 0.60000 1.00000"/></material></visual>
+  </link>
+  <joint name="screw_jig_pin_1_joint" type="fixed"><parent link="world"/><child link="screw_jig_pin_1"/><origin xyz="-0.28000 -0.18138 0.94900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_jig_pin_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00350" length="0.01400"/></geometry><material name="screw_jig_pin_2_mat"><color rgba="0.55000 0.57000 0.60000 1.00000"/></material></visual>
+  </link>
+  <joint name="screw_jig_pin_2_joint" type="fixed"><parent link="world"/><child link="screw_jig_pin_2"/><origin xyz="-0.32032 -0.22170 0.94900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_jig_pin_3">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00350" length="0.01400"/></geometry><material name="screw_jig_pin_3_mat"><color rgba="0.55000 0.57000 0.60000 1.00000"/></material></visual>
+  </link>
+  <joint name="screw_jig_pin_3_joint" type="fixed"><parent link="world"/><child link="screw_jig_pin_3"/><origin xyz="-0.28000 -0.26202 0.94900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_feeder_base">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.16500 0.21500 0.02400"/></geometry><material name="screw_feeder_base_mat"><color rgba="0.91000 0.92000 0.93000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.16500 0.21500 0.02400"/></geometry></collision>
+  </link>
+  <joint name="screw_feeder_base_joint" type="fixed"><parent link="world"/><child link="screw_feeder_base"/><origin xyz="-0.66500 0.17500 0.89200" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_feeder_body">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.13000 0.18500 0.13000"/></geometry><material name="screw_feeder_body_mat"><color rgba="0.64000 0.72000 0.82000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.13000 0.18500 0.13000"/></geometry></collision>
+  </link>
+  <joint name="screw_feeder_body_joint" type="fixed"><parent link="world"/><child link="screw_feeder_body"/><origin xyz="-0.66500 0.18500 0.96900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_feeder_lid">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.11700 0.11470 0.01200"/></geometry><material name="screw_feeder_lid_mat"><color rgba="0.15000 0.16000 0.18000 0.65000"/></material></visual>
+  </link>
+  <joint name="screw_feeder_lid_joint" type="fixed"><parent link="world"/><child link="screw_feeder_lid"/><origin xyz="-0.66500 0.20000 1.04000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_feeder_chute">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04500 0.05500 0.06000"/></geometry><material name="screw_feeder_chute_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04500 0.05500 0.06000"/></geometry></collision>
+  </link>
+  <joint name="screw_feeder_chute_joint" type="fixed"><parent link="world"/><child link="screw_feeder_chute"/><origin xyz="-0.65550 0.09240 0.92400" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="sensor_box_base">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.13500 0.14500 0.01800"/></geometry><material name="sensor_box_base_mat"><color rgba="0.91000 0.92000 0.93000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.13500 0.14500 0.01800"/></geometry></collision>
+  </link>
+  <joint name="sensor_box_base_joint" type="fixed"><parent link="world"/><child link="sensor_box_base"/><origin xyz="-0.36500 0.10500 0.88900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="sensor_box_body">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.10500 0.11500 0.07200"/></geometry><material name="sensor_box_body_mat"><color rgba="0.91000 0.92000 0.93000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.10500 0.11500 0.07200"/></geometry></collision>
+  </link>
+  <joint name="sensor_box_body_joint" type="fixed"><parent link="world"/><child link="sensor_box_body"/><origin xyz="-0.36500 0.10500 0.93400" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="sensor_box_face"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://cr5_lab_description/meshes/rviz_quads/sensor_box_face.dae"/></geometry></visual></link>
+  <joint name="sensor_box_face_joint" type="fixed"><parent link="world"/><child link="sensor_box_face"/><origin xyz="-0.36500 0.04250 0.93400" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="sensor_box_led">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00600" length="0.00600"/></geometry><material name="sensor_box_led_mat"><color rgba="0.98000 0.22000 0.18000 1.00000"/></material></visual>
+  </link>
+  <joint name="sensor_box_led_joint" type="fixed"><parent link="world"/><child link="sensor_box_led"/><origin xyz="-0.40175 0.04350 0.91300" rpy="1.57080 0.00000 0.00000"/></joint>
+  <link name="stack_base">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.04400" length="0.02400"/></geometry><material name="stack_base_mat"><color rgba="0.91000 0.92000 0.93000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.04400" length="0.02400"/></geometry></collision>
+  </link>
+  <joint name="stack_base_joint" type="fixed"><parent link="world"/><child link="stack_base"/><origin xyz="-0.73500 -0.34500 0.89200" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="stack_pole">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02200" length="0.14500"/></geometry><material name="stack_pole_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02200" length="0.14500"/></geometry></collision>
+  </link>
+  <joint name="stack_pole_joint" type="fixed"><parent link="world"/><child link="stack_pole"/><origin xyz="-0.73500 -0.34500 0.97650" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="stack_green">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02800" length="0.04800"/></geometry><material name="stack_green_mat"><color rgba="0.16000 0.66000 0.28000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02800" length="0.04800"/></geometry></collision>
+  </link>
+  <joint name="stack_green_joint" type="fixed"><parent link="world"/><child link="stack_green"/><origin xyz="-0.73500 -0.34500 1.07300" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="stack_amber">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02800" length="0.04800"/></geometry><material name="stack_amber_mat"><color rgba="0.94000 0.62000 0.10000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02800" length="0.04800"/></geometry></collision>
+  </link>
+  <joint name="stack_amber_joint" type="fixed"><parent link="world"/><child link="stack_amber"/><origin xyz="-0.73500 -0.34500 1.12100" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="stack_red">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02800" length="0.04800"/></geometry><material name="stack_red_mat"><color rgba="0.98000 0.22000 0.18000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02800" length="0.04800"/></geometry></collision>
+  </link>
+  <joint name="stack_red_joint" type="fixed"><parent link="world"/><child link="stack_red"/><origin xyz="-0.73500 -0.34500 1.16900" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="stack_cap">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.03000" length="0.01400"/></geometry><material name="stack_cap_mat"><color rgba="0.91000 0.92000 0.93000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.03000" length="0.01400"/></geometry></collision>
+  </link>
+  <joint name="stack_cap_joint" type="fixed"><parent link="world"/><child link="stack_cap"/><origin xyz="-0.73500 -0.34500 1.20000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="estop_base">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.07600 0.07600 0.05500"/></geometry><material name="estop_base_mat"><color rgba="0.90000 0.74000 0.10000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.07600 0.07600 0.05500"/></geometry></collision>
+  </link>
+  <joint name="estop_base_joint" type="fixed"><parent link="world"/><child link="estop_base"/><origin xyz="0.18500 -0.35500 0.90750" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="estop_button">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02100" length="0.02400"/></geometry><material name="estop_button_mat"><color rgba="0.86000 0.16000 0.14000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02100" length="0.02400"/></geometry></collision>
+  </link>
+  <joint name="estop_button_joint" type="fixed"><parent link="world"/><child link="estop_button"/><origin xyz="0.18500 -0.35500 0.94700" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_foot_0">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02400" length="0.01400"/></geometry><material name="conv_foot_0_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02400" length="0.01400"/></geometry></collision>
+  </link>
+  <joint name="conv_foot_0_joint" type="fixed"><parent link="world"/><child link="conv_foot_0"/><origin xyz="0.46000 -0.54000 0.00700" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_stem_0">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry><material name="conv_stem_0_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_stem_0_joint" type="fixed"><parent link="world"/><child link="conv_stem_0"/><origin xyz="0.46000 -0.54000 0.02000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_leg_0">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.86000"/></geometry><material name="conv_leg_0_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.86000"/></geometry></collision>
+  </link>
+  <joint name="conv_leg_0_joint" type="fixed"><parent link="world"/><child link="conv_leg_0"/><origin xyz="0.46000 -0.54000 0.47000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_foot_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02400" length="0.01400"/></geometry><material name="conv_foot_1_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02400" length="0.01400"/></geometry></collision>
+  </link>
+  <joint name="conv_foot_1_joint" type="fixed"><parent link="world"/><child link="conv_foot_1"/><origin xyz="0.74800 -0.54000 0.00700" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_stem_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry><material name="conv_stem_1_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_stem_1_joint" type="fixed"><parent link="world"/><child link="conv_stem_1"/><origin xyz="0.74800 -0.54000 0.02000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_leg_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.86000"/></geometry><material name="conv_leg_1_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.86000"/></geometry></collision>
+  </link>
+  <joint name="conv_leg_1_joint" type="fixed"><parent link="world"/><child link="conv_leg_1"/><origin xyz="0.74800 -0.54000 0.47000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_foot_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02400" length="0.01400"/></geometry><material name="conv_foot_2_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02400" length="0.01400"/></geometry></collision>
+  </link>
+  <joint name="conv_foot_2_joint" type="fixed"><parent link="world"/><child link="conv_foot_2"/><origin xyz="0.46000 0.14000 0.00700" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_stem_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry><material name="conv_stem_2_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_stem_2_joint" type="fixed"><parent link="world"/><child link="conv_stem_2"/><origin xyz="0.46000 0.14000 0.02000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_leg_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.86000"/></geometry><material name="conv_leg_2_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.86000"/></geometry></collision>
+  </link>
+  <joint name="conv_leg_2_joint" type="fixed"><parent link="world"/><child link="conv_leg_2"/><origin xyz="0.46000 0.14000 0.47000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_foot_3">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02400" length="0.01400"/></geometry><material name="conv_foot_3_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02400" length="0.01400"/></geometry></collision>
+  </link>
+  <joint name="conv_foot_3_joint" type="fixed"><parent link="world"/><child link="conv_foot_3"/><origin xyz="0.74800 0.14000 0.00700" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_stem_3">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry><material name="conv_stem_3_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00800" length="0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_stem_3_joint" type="fixed"><parent link="world"/><child link="conv_stem_3"/><origin xyz="0.74800 0.14000 0.02000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_leg_3">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.86000"/></geometry><material name="conv_leg_3_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.04000 0.86000"/></geometry></collision>
+  </link>
+  <joint name="conv_leg_3_joint" type="fixed"><parent link="world"/><child link="conv_leg_3"/><origin xyz="0.74800 0.14000 0.47000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_rx_f_bot">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.32800 0.04000 0.04000"/></geometry><material name="conv_rx_f_bot_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.32800 0.04000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_rx_f_bot_joint" type="fixed"><parent link="world"/><child link="conv_rx_f_bot"/><origin xyz="0.60400 -0.54000 0.06000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_rx_b_bot">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.32800 0.04000 0.04000"/></geometry><material name="conv_rx_b_bot_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.32800 0.04000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_rx_b_bot_joint" type="fixed"><parent link="world"/><child link="conv_rx_b_bot"/><origin xyz="0.60400 0.14000 0.06000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_ry_l_bot">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry><material name="conv_ry_l_bot_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_ry_l_bot_joint" type="fixed"><parent link="world"/><child link="conv_ry_l_bot"/><origin xyz="0.46000 -0.20000 0.06000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_ry_r_bot">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry><material name="conv_ry_r_bot_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_ry_r_bot_joint" type="fixed"><parent link="world"/><child link="conv_ry_r_bot"/><origin xyz="0.74800 -0.20000 0.06000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_rx_f_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.32800 0.04000 0.04000"/></geometry><material name="conv_rx_f_top_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.32800 0.04000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_rx_f_top_joint" type="fixed"><parent link="world"/><child link="conv_rx_f_top"/><origin xyz="0.60400 -0.54000 0.88000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_rx_b_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.32800 0.04000 0.04000"/></geometry><material name="conv_rx_b_top_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.32800 0.04000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_rx_b_top_joint" type="fixed"><parent link="world"/><child link="conv_rx_b_top"/><origin xyz="0.60400 0.14000 0.88000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_ry_l_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry><material name="conv_ry_l_top_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_ry_l_top_joint" type="fixed"><parent link="world"/><child link="conv_ry_l_top"/><origin xyz="0.46000 -0.20000 0.88000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_ry_r_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry><material name="conv_ry_r_top_mat"><color rgba="0.76000 0.78000 0.80000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.04000 0.72000 0.04000"/></geometry></collision>
+  </link>
+  <joint name="conv_ry_r_top_joint" type="fixed"><parent link="world"/><child link="conv_ry_r_top"/><origin xyz="0.74800 -0.20000 0.88000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_bed">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.33800 0.75000 0.04500"/></geometry><material name="conv_bed_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.33800 0.75000 0.04500"/></geometry></collision>
+  </link>
+  <joint name="conv_bed_joint" type="fixed"><parent link="world"/><child link="conv_bed"/><origin xyz="0.60400 -0.20000 0.92250" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_guide_l">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01800 0.76000 0.05500"/></geometry><material name="conv_guide_l_mat"><color rgba="0.08000 0.08000 0.09000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01800 0.76000 0.05500"/></geometry></collision>
+  </link>
+  <joint name="conv_guide_l_joint" type="fixed"><parent link="world"/><child link="conv_guide_l"/><origin xyz="0.44800 -0.20000 0.93500" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_guide_r">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01800 0.76000 0.05500"/></geometry><material name="conv_guide_r_mat"><color rgba="0.08000 0.08000 0.09000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01800 0.76000 0.05500"/></geometry></collision>
+  </link>
+  <joint name="conv_guide_r_joint" type="fixed"><parent link="world"/><child link="conv_guide_r"/><origin xyz="0.76000 -0.20000 0.93500" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_pallet">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.27300 0.30000 0.01700"/></geometry><material name="conv_pallet_mat"><color rgba="0.16000 0.17000 0.19000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.27300 0.30000 0.01700"/></geometry></collision>
+  </link>
+  <joint name="conv_pallet_joint" type="fixed"><parent link="world"/><child link="conv_pallet"/><origin xyz="0.60400 -0.35060 0.95350" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="pallet_disk_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.05300" length="0.01600"/></geometry><material name="pallet_disk_1_mat"><color rgba="0.72000 0.74000 0.77000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.05300" length="0.01600"/></geometry></collision>
+  </link>
+  <joint name="pallet_disk_1_joint" type="fixed"><parent link="world"/><child link="pallet_disk_1"/><origin xyz="0.60380 -0.41520 0.97000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="pallet_disk_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.05300" length="0.01600"/></geometry><material name="pallet_disk_2_mat"><color rgba="0.72000 0.74000 0.77000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.05300" length="0.01600"/></geometry></collision>
+  </link>
+  <joint name="pallet_disk_2_joint" type="fixed"><parent link="world"/><child link="pallet_disk_2"/><origin xyz="0.60410 -0.28600 0.97000" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_roller_front">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02000" length="0.29800"/></geometry><material name="conv_roller_front_mat"><color rgba="0.72000 0.74000 0.77000 1.00000"/></material></visual>
+  </link>
+  <joint name="conv_roller_front_joint" type="fixed"><parent link="world"/><child link="conv_roller_front"/><origin xyz="0.60400 -0.57000 0.92200" rpy="0.00000 1.57080 0.00000"/></joint>
+  <link name="conv_roller_back">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02000" length="0.29800"/></geometry><material name="conv_roller_back_mat"><color rgba="0.72000 0.74000 0.77000 1.00000"/></material></visual>
+  </link>
+  <joint name="conv_roller_back_joint" type="fixed"><parent link="world"/><child link="conv_roller_back"/><origin xyz="0.60400 0.17000 0.92200" rpy="0.00000 1.57080 0.00000"/></joint>
+  <link name="conv_btn_box">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.05000 0.21000 0.04600"/></geometry><material name="conv_btn_box_mat"><color rgba="0.91000 0.92000 0.93000 1.00000"/></material></visual>
+  </link>
+  <joint name="conv_btn_box_joint" type="fixed"><parent link="world"/><child link="conv_btn_box"/><origin xyz="0.41800 -0.35000 0.95500" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="conv_btn_0">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.01100" length="0.01400"/></geometry><material name="conv_btn_0_mat"><color rgba="0.86000 0.16000 0.14000 1.00000"/></material></visual>
+  </link>
+  <joint name="conv_btn_0_joint" type="fixed"><parent link="world"/><child link="conv_btn_0"/><origin xyz="0.38700 -0.42000 0.95500" rpy="0.00000 1.57080 0.00000"/></joint>
+  <link name="conv_btn_1">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.01100" length="0.01400"/></geometry><material name="conv_btn_1_mat"><color rgba="0.16000 0.66000 0.28000 1.00000"/></material></visual>
+  </link>
+  <joint name="conv_btn_1_joint" type="fixed"><parent link="world"/><child link="conv_btn_1"/><origin xyz="0.38700 -0.37500 0.95500" rpy="0.00000 1.57080 0.00000"/></joint>
+  <link name="conv_btn_2">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.01100" length="0.01400"/></geometry><material name="conv_btn_2_mat"><color rgba="0.94000 0.62000 0.10000 1.00000"/></material></visual>
+  </link>
+  <joint name="conv_btn_2_joint" type="fixed"><parent link="world"/><child link="conv_btn_2"/><origin xyz="0.38700 -0.33000 0.95500" rpy="0.00000 1.57080 0.00000"/></joint>
+  <link name="conv_btn_3">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.01100" length="0.01400"/></geometry><material name="conv_btn_3_mat"><color rgba="0.11000 0.11000 0.12000 1.00000"/></material></visual>
+  </link>
+  <joint name="conv_btn_3_joint" type="fixed"><parent link="world"/><child link="conv_btn_3"/><origin xyz="0.38700 -0.28500 0.95500" rpy="0.00000 1.57080 0.00000"/></joint>
+  <link name="conv_sensor">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.01500" length="0.07500"/></geometry><material name="conv_sensor_mat"><color rgba="0.55000 0.58000 0.62000 1.00000"/></material></visual>
+  </link>
+  <joint name="conv_sensor_joint" type="fixed"><parent link="world"/><child link="conv_sensor"/><origin xyz="0.44500 -0.17500 0.97500" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="tappe_part_vis">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.04600" length="0.02000"/></geometry><material name="tappe_part_vis_mat"><color rgba="0.76000 0.78000 0.81000 1.00000"/></material></visual>
+  </link>
+  <joint name="tappe_part_vis_joint" type="fixed"><parent link="world"/><child link="tappe_part_vis"/><origin xyz="0.60380 -0.41520 0.98800" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screw_part_vis">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.04400" length="0.01800"/></geometry><material name="screw_part_vis_mat"><color rgba="0.58000 0.62000 0.68000 1.00000"/></material></visual>
+  </link>
+  <joint name="screw_part_vis_joint" type="fixed"><parent link="world"/><child link="screw_part_vis"/><origin xyz="0.60410 -0.28600 0.98700" rpy="0.00000 0.00000 0.00000"/></joint>
+
+  <!-- Dual End-Effector calibrated from IMG_20261204_165500.jpg + Assembly/point.json -->
+  <link name="eef_flange">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.03600" length="0.01200"/></geometry><material name="eef_flange_mat"><color rgba="0.80000 0.82000 0.85000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.03600" length="0.01200"/></geometry></collision>
+  </link>
+  <joint name="eef_flange_joint" type="fixed"><parent link="Link6"/><child link="eef_flange"/><origin xyz="0.00000 0.00000 0.00600" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="eef_bracket_top">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.06800 0.06800 0.01200"/></geometry><material name="eef_bracket_top_mat"><color rgba="0.10000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.06800 0.06800 0.01200"/></geometry></collision>
+  </link>
+  <joint name="eef_bracket_top_joint" type="fixed"><parent link="Link6"/><child link="eef_bracket_top"/><origin xyz="0.00000 0.00000 0.01800" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="eef_bracket_side">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.05600 0.01200 0.06000"/></geometry><material name="eef_bracket_side_mat"><color rgba="0.10000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.05600 0.01200 0.06000"/></geometry></collision>
+  </link>
+  <joint name="eef_bracket_side_joint" type="fixed"><parent link="Link6"/><child link="eef_bracket_side"/><origin xyz="0.00734 0.01422 0.04400" rpy="0.00000 0.00000 1.09419"/></joint>
+  <link name="sd_body">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02000" length="0.16500"/></geometry><material name="sd_body_mat"><color rgba="0.34000 0.48000 0.72000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02000" length="0.16500"/></geometry></collision>
+  </link>
+  <joint name="sd_body_joint" type="fixed"><parent link="Link6"/><child link="sd_body"/><origin xyz="-0.02523 -0.04887 0.04120" rpy="0.00000 1.57080 1.09419"/></joint>
+  <link name="sd_chuck">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.01300" length="0.04200"/></geometry><material name="sd_chuck_mat"><color rgba="0.80000 0.82000 0.85000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.01300" length="0.04200"/></geometry></collision>
+  </link>
+  <joint name="sd_chuck_joint" type="fixed"><parent link="Link6"/><child link="sd_chuck"/><origin xyz="0.02202 0.04265 0.04120" rpy="0.00000 1.57080 1.09419"/></joint>
+  <link name="sd_red_collar">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00900" length="0.02600"/></geometry><material name="sd_red_collar_mat"><color rgba="0.82000 0.16000 0.16000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00900" length="0.02600"/></geometry></collision>
+  </link>
+  <joint name="sd_red_collar_joint" type="fixed"><parent link="Link6"/><child link="sd_red_collar"/><origin xyz="0.06056 0.11729 0.04120" rpy="0.00000 1.57080 1.09419"/></joint>
+  <link name="sd_bit">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.00400" length="0.14500"/></geometry><material name="sd_bit_mat"><color rgba="0.22000 0.23000 0.25000 1.00000"/></material></visual>
+  </link>
+  <joint name="sd_bit_joint" type="fixed"><parent link="Link6"/><child link="sd_bit"/><origin xyz="0.05735 0.11107 0.04120" rpy="0.00000 1.57080 1.09419"/></joint>
+  <link name="gripper_neck">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.01800" length="0.02400"/></geometry><material name="gripper_neck_mat"><color rgba="0.10000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.01800" length="0.02400"/></geometry></collision>
+  </link>
+  <joint name="gripper_neck_joint" type="fixed"><parent link="Link6"/><child link="gripper_neck"/><origin xyz="0.00000 0.00000 0.06800" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="screwdriver_tcp"/>
+  <joint name="screwdriver_tcp_joint" type="fixed"><parent link="Link6"/><child link="screwdriver_tcp"/><origin xyz="0.09850 0.17010 0.04120" rpy="0.00000 1.57080 1.09419"/></joint>
+  <link name="gripper_body">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.05600"/></geometry><material name="gripper_body_mat"><color rgba="0.80000 0.82000 0.85000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02600" length="0.05600"/></geometry></collision>
+  </link>
+  <joint name="gripper_body_joint" type="fixed"><parent link="Link6"/><child link="gripper_body"/><origin xyz="0.00000 0.00000 0.10400" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="gripper_rail">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.05800 0.02600 0.01600"/></geometry><material name="gripper_rail_mat"><color rgba="0.10000 0.11000 0.12000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.05800 0.02600 0.01600"/></geometry></collision>
+  </link>
+  <joint name="gripper_rail_joint" type="fixed"><parent link="Link6"/><child link="gripper_rail"/><origin xyz="0.00000 0.00000 0.13800" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="gripper_jaw_l">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01200 0.01800 0.02600"/></geometry><material name="gripper_jaw_l_mat"><color rgba="0.80000 0.82000 0.85000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01200 0.01800 0.02600"/></geometry></collision>
+  </link>
+  <joint name="gripper_jaw_l_joint" type="fixed"><parent link="Link6"/><child link="gripper_jaw_l"/><origin xyz="-0.02200 0.00000 0.15300" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="gripper_jaw_r">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01200 0.01800 0.02600"/></geometry><material name="gripper_jaw_r_mat"><color rgba="0.80000 0.82000 0.85000 1.00000"/></material></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.01200 0.01800 0.02600"/></geometry></collision>
+  </link>
+  <joint name="gripper_jaw_r_joint" type="fixed"><parent link="Link6"/><child link="gripper_jaw_r"/><origin xyz="0.02200 0.00000 0.15300" rpy="0.00000 0.00000 0.00000"/></joint>
+  <link name="gripper_tcp"/>
+  <joint name="gripper_tcp_joint" type="fixed"><parent link="Link6"/><child link="gripper_tcp"/><origin xyz="0.00000 0.00000 0.16550" rpy="0 0 0"/></joint>
+</robot>
